@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
 import {
-  PHOTO_MARKET,
-  RRP,
-  chain,
+  EXAMPLE_NOTE,
+  PHOTO_FIELD,
+  SHELF_PRICE,
   evidenceFeed,
+  markup,
   gradeLabel,
   stages,
   stateProgress,
@@ -132,12 +133,12 @@ function Conversation({
       <>
         <FromYou>{question}</FromYou>
         <FromEri>
-          <p>I can find out. Which states matter most, and do you want distributor and wholesaler prices too, so you can see where the markup happens?</p>
+          <p>I can find out. Which states matter most, and do you want each link traced on its own, so you can see where the margin is added?</p>
         </FromEri>
-        <FromYou>Kano, Kaduna and Katsina. The whole chain, and include our two main competitors.</FromYou>
+        <FromYou>Kaduna and Kano. The whole chain, and include our two main rivals.</FromYou>
         <FromEri>
-          <p>The brief, proposal, sample and collection template are in your study file.</p>
-          <p>180 stops across distributors, wholesalers and retailers. Each price comes from the person at that stage, with a photo of the pack, the price tag and the shop front. Fieldwork takes 10 days.</p>
+          <p>The brief, proposal, markets and interview guide are in your study file.</p>
+          <p>Three markets per state. In each, a shop and its wholesaler, then the distributor that wholesaler buys from: 14 recorded interviews. No one is asked to speak for the whole chain, and every pack size needs a photo.</p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Chip>Translate to Hausa</Chip>
             <Chip>Add a stock question</Chip>
@@ -161,17 +162,17 @@ function Conversation({
   if (stage === "field") {
     return (
       <>
-        <p className="self-center text-[12px] font-medium text-eri-grey-10">Day 6, 07:40</p>
+        <p className="self-center text-[12px] font-medium text-eri-grey-10">End of round 1</p>
         <FromEri>
-          <p>Good morning. Kano and Kaduna are on track. Katsina is two days behind: rain closed the Funtua market on Tuesday.</p>
-          <p>I have added a second researcher in Katsina from today. Your price and end date stay the same.</p>
+          <p>Kaduna is done: three markets, distributor included. Kano is behind: heavy rain slowed the first round. Singa Market, Kano&apos;s supply hub, is next.</p>
+          <p>Your price and timeline stay the same.</p>
           <p className="rounded-[12px] bg-eri-amber-tint px-3.5 py-3 text-[14px] text-eri-ink">
-            Before you spot it: a retail price in Zaria came in at ₦190, far above range. It is held out of your numbers and a different researcher revisits that stall this morning.
+            Before you spot it: two Kano wholesalers call your pack 12g, but the distributor they name only stocks 20g. Their prices are held out of your numbers until a researcher photographs the packs.
           </p>
         </FromEri>
         <FromYou>Good. Send yesterday&apos;s report to Kemi.</FromYou>
         <FromEri>
-          <p>Sent as a view link. She can open any number and see its photos without an account.</p>
+          <p>Sent as a view link. She can open any number and see the evidence behind it without an account.</p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Chip primary onClick={() => goTo("report")}>Jump to the report</Chip>
           </div>
@@ -182,9 +183,9 @@ function Conversation({
   return (
     <>
       <FromEri>
-        <p>Field closed on day 10 with 166 verified stops and 11 verbal. Every format on the right comes from the same verified dataset, in your brand kit, so the numbers match everywhere.</p>
+        <p>Field closed with 14 interviews across six markets and both regional hubs. Every format on the right comes from the same graded evidence, in your brand kit, so the numbers match everywhere.</p>
       </FromEri>
-      <FromYou>Lead with where the markup happens.</FromYou>
+      <FromYou>Lead with the shelf price.</FromYou>
       <FromEri>
         <p>Done. The one-pager, deck and social cards now open with that line.</p>
       </FromEri>
@@ -203,7 +204,7 @@ function ShapeCanvas() {
   const tabs: { id: DocTab; label: string }[] = [
     { id: "brief", label: "Study brief" },
     { id: "proposal", label: "Proposal" },
-    { id: "template", label: "Collection template" },
+    { id: "template", label: "Interview guide" },
   ];
 
   return (
@@ -234,22 +235,22 @@ function ShapeCanvas() {
           <dl className="mt-6 grid gap-5 text-[15px] leading-relaxed">
             <div>
               <dt className="text-[13px] font-medium text-eri-grey-10">Decision this informs</dt>
-              <dd>Whether to act on distributor margins or on retail pricing in the North West.</dd>
+              <dd>Whether to act on distributor, wholesale or shop pricing in the North West, and where rivals are winning.</dd>
             </div>
             <div>
               <dt className="text-[13px] font-medium text-eri-grey-10">Key questions</dt>
               <dd>
                 <ol className="list-decimal pl-5">
-                  <li>What does the 35g pack sell for at retail, against the ₦{RRP} recommended price?</li>
-                  <li>Where in the chain is the markup added?</li>
-                  <li>How do the two main competitors price at each stage?</li>
-                  <li>How well stocked are shops?</li>
+                  <li>What does the 12g pack sell for on the shelf?</li>
+                  <li>Where in the chain is margin added?</li>
+                  <li>How do the two main rivals price at each link?</li>
+                  <li>Which pack sizes are actually moving?</li>
                 </ol>
               </dd>
             </div>
             <div>
               <dt className="text-[13px] font-medium text-eri-grey-10">Where</dt>
-              <dd>Kano, Kaduna and Katsina, seven market areas.</dd>
+              <dd>Kaduna and Kano: three markets in each, including each state&apos;s supply hub.</dd>
             </div>
           </dl>
         </Paper>
@@ -260,10 +261,10 @@ function ShapeCanvas() {
           <h2 className="font-display text-[32px] leading-tight font-semibold tracking-[-0.01em]">Proposal and quote</h2>
           <table className="mt-6 w-full text-[15px]">
             <tbody className="divide-y divide-eri-grey-4">
-              <tr><td className="py-3 text-eri-grey-11">Method</td><td className="py-3 text-right">Price trace across three stages</td></tr>
-              <tr><td className="py-3 text-eri-grey-11">Stops</td><td className="py-3 text-right">{study.stops}</td></tr>
-              <tr><td className="py-3 text-eri-grey-11">Fieldwork</td><td className="py-3 text-right">{study.days} days</td></tr>
-              <tr><td className="py-3 font-semibold">Quote</td><td className="py-3 text-right font-semibold">[TOTAL], billed on verified stops only</td></tr>
+              <tr><td className="py-3 text-eri-grey-11">Method</td><td className="py-3 text-right">Referral chain: shop, wholesaler, distributor</td></tr>
+              <tr><td className="py-3 text-eri-grey-11">Interviews</td><td className="py-3 text-right">{study.interviews} across {study.markets} markets</td></tr>
+              <tr><td className="py-3 text-eri-grey-11">Fieldwork</td><td className="py-3 text-right">Two rounds per state</td></tr>
+              <tr><td className="py-3 font-semibold">Quote</td><td className="py-3 text-right font-semibold">[TOTAL], billed on completed interviews only</td></tr>
             </tbody>
           </table>
         </Paper>
@@ -272,16 +273,16 @@ function ShapeCanvas() {
       {tab === "template" && (
         <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_280px]">
           <Paper>
-            <h2 className="font-display text-[32px] leading-tight font-semibold tracking-[-0.01em]">Collection template</h2>
-            <p className="mt-2 text-[15px] text-eri-grey-11">What the researcher sees at every stop. One template, three chain stages.</p>
+            <h2 className="font-display text-[32px] leading-tight font-semibold tracking-[-0.01em]">Interview guide</h2>
+            <p className="mt-2 text-[15px] text-eri-grey-11">What the researcher sees at every business. One guide, three chain links.</p>
             <ol className="mt-6 divide-y divide-eri-grey-4 border-y border-eri-grey-4 text-[15px]">
               {[
-                ["Stage of this business", "Distributor, wholesaler or retailer", null],
-                ["Pack size as printed", "Write 30g if it says 30g", "Photo of pack"],
-                ["What they buy one pack for", "Told or shown", null],
-                ["What they sell one pack for", "Must be above the buying price", "Photo of price"],
-                ["Is the price normal, on promo or recently changed?", "If changed: the old price and why", null],
-                ["Shop front", "Place and time taken by the phone", "Photo"],
+                ["Link in the chain", "Distributor, wholesaler or shop", null],
+                ["Pack size as printed", "Write 20g if it says 20g", "Photo of pack"],
+                ["What they pay, and per what", "Carton, roll or unit", null],
+                ["What they sell for, and per what", "Carton, roll or unit", null],
+                ["Who do you buy from?", "The next interview in the chain", null],
+                ["Normal price, promo or recent change?", "If promo: the exact offer", null],
               ].map(([q, hint, proof]) => (
                 <li key={q} className="flex items-start justify-between gap-4 py-3.5">
                   <div>
@@ -298,35 +299,35 @@ function ShapeCanvas() {
               ))}
             </ol>
             <p className="mt-5 text-[14px] text-eri-grey-11">
-              Built in: never ask one person for the whole chain. A price with no physical proof is kept, and graded verbal.
+              Built in: never ask one person for the whole chain. Every answer is recorded with consent; a price with no photo is kept, and graded verbal.
             </p>
           </Paper>
 
           <div className="mx-auto w-[280px] self-start rounded-[40px] bg-eri-ink p-2.5" aria-label="Phone preview of the collection template" role="img">
             <div className="flex min-h-[520px] flex-col gap-3 rounded-[32px] bg-eri-paper p-5 text-[13px]">
-              <p className="font-semibold">Stall 2 of 5, retailer</p>
+              <p className="font-semibold">Market 2 of 3, shop</p>
               <div className="grid grid-cols-3 gap-2">
                 <div className="eri-photo relative aspect-square overflow-hidden rounded-[10px]">
-                  <Image src={PHOTO_MARKET} alt="" fill sizes="80px" className="object-cover object-[30%_60%]" />
+                  <Image src={PHOTO_FIELD} alt="" fill sizes="80px" className="object-cover object-[25%_45%]" />
                 </div>
                 <div className="eri-photo relative aspect-square overflow-hidden rounded-[10px]">
-                  <Image src={PHOTO_MARKET} alt="" fill sizes="80px" className="object-cover object-[65%_50%]" />
+                  <Image src={PHOTO_FIELD} alt="" fill sizes="80px" className="object-cover object-[90%_40%]" />
                 </div>
                 <div className="flex aspect-square items-center justify-center rounded-[10px] border-2 border-dashed border-eri-grey-8 text-eri-grey-10">
                   <Camera size={20} />
                 </div>
               </div>
               <span className="text-eri-grey-10">Pack size on pack</span>
-              <span className="rounded-[10px] border border-eri-grey-6 bg-eri-white px-3 py-2">35g</span>
-              <span className="text-eri-grey-10">They sell at (₦)</span>
-              <span className="rounded-[10px] border border-eri-grey-6 bg-eri-white px-3 py-2">150</span>
+              <span className="rounded-[10px] border border-eri-grey-6 bg-eri-white px-3 py-2">12g</span>
+              <span className="text-eri-grey-10">They sell at (₦, per unit)</span>
+              <span className="rounded-[10px] border border-eri-grey-6 bg-eri-white px-3 py-2">100</span>
               <span className="text-eri-grey-10">Price is</span>
               <div className="grid grid-cols-3 gap-1 text-center text-[12px]">
                 <span className="rounded-[8px] border border-eri-grey-6 py-1.5">Normal</span>
                 <span className="rounded-[8px] border border-eri-grey-6 py-1.5">Promo</span>
                 <span className="rounded-[8px] bg-eri-ink py-1.5 text-eri-paper">Changed</span>
               </div>
-              <span className="mt-auto rounded-[12px] bg-eri-ink py-2.5 text-center font-semibold text-eri-paper">Submit stall</span>
+              <span className="mt-auto rounded-[12px] bg-eri-ink py-2.5 text-center font-semibold text-eri-paper">Submit interview</span>
             </div>
           </div>
         </div>
@@ -367,11 +368,11 @@ function ApproveCanvas({ goTo }: { goTo: (s: StageId) => void }) {
 
       <dl className="mt-7 grid gap-x-10 gap-y-5 text-[15px] sm:grid-cols-2">
         {[
-          ["Scope", "180 stops, 3 states, 3 chain stages"],
-          ["Timeline", "10 field days, report 3 days after"],
-          ["Spend ceiling", "[TOTAL], billed on verified stops only"],
+          ["Scope", "14 interviews, 6 markets, 2 states, 3 chain links"],
+          ["Timeline", "Two field rounds per state, then the report"],
+          ["Spend ceiling", "[TOTAL], billed on completed interviews only"],
           ["Data setting", "Standard: only anonymous totals are reused"],
-          ["Consent", "Verbal consent recorded at every stop"],
+          ["Consent", "Verbal consent recorded at every interview"],
           ["Approver", study.approver],
         ].map(([k, v]) => (
           <div key={k}>
@@ -438,7 +439,7 @@ function ApproveCanvas({ goTo }: { goTo: (s: StageId) => void }) {
 
         {step === 2 && (
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-[15px]">Funded. Seven researchers are booked and start tomorrow at 8am.</p>
+            <p className="text-[15px]">Funded. Two researchers, one in each state, are booked and start tomorrow.</p>
             <button
               type="button"
               onClick={() => goTo("field")}
@@ -457,16 +458,16 @@ function FieldCanvas() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="font-display text-[30px] leading-tight font-semibold tracking-[-0.01em]">Day 6 of 10</h2>
+        <h2 className="font-display text-[30px] leading-tight font-semibold tracking-[-0.01em]">Round 1 complete</h2>
         <span className="inline-flex items-center gap-2 rounded-full bg-eri-proof-tint px-3 py-1 text-[13px] font-semibold text-eri-proof">
           <span className="h-2 w-2 rounded-full bg-eri-proof" />
           Study health: on track
         </span>
       </div>
 
-      <ul className="grid gap-3 sm:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2">
         {stateProgress.map((s) => {
-          const behind = s.health !== "On track";
+          const behind = s.health === "Catching up";
           const pct = Math.round((s.done / s.planned) * 100);
           return (
             <li key={s.state} className={`rounded-[16px] border p-4 ${behind ? "border-eri-amber/30 bg-eri-amber-tint/50" : "border-eri-grey-5 bg-eri-white"}`}>
@@ -474,7 +475,7 @@ function FieldCanvas() {
                 <span className="font-semibold">{s.state}</span>
                 <span className={`text-[13px] font-semibold ${behind ? "text-eri-amber" : "text-eri-grey-11"}`}>{s.health}</span>
               </div>
-              <p className="mt-1 text-[13px] text-eri-grey-10">{s.done} of {s.planned} stops</p>
+              <p className="mt-1 text-[13px] text-eri-grey-10">{s.done} of {s.planned} interviews</p>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-eri-grey-4" role="img" aria-label={`${pct}% complete`}>
                 <div className={`h-full rounded-full ${behind ? "bg-eri-amber" : "bg-eri-ink"}`} style={{ width: `${pct}%` }} />
               </div>
@@ -487,15 +488,15 @@ function FieldCanvas() {
         <Paper className="!p-7">
           <h3 className="font-semibold">Yesterday</h3>
           <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-[15px] leading-relaxed">
-            <li>22 stops verified, 2 graded verbal</li>
-            <li>Retail median for your 35g pack holds at ₦150, 7% above the recommended price</li>
-            <li>Two Dala wholesalers say prices rose after a distributor change</li>
-            <li>One photo rejected as a reuse; that stop was redone at no cost</li>
+            <li>Kaduna complete: three shops, three wholesalers and the Central Market distributor</li>
+            <li>Your 12g pack sells at ₦{SHELF_PRICE} a unit in all five markets so far</li>
+            <li>The distributor&apos;s ₦15,900 carton price matches what two wholesalers say they pay</li>
+            <li>Heavy rain slowed the first Kano round</li>
           </ul>
           <h3 className="mt-6 font-semibold">Today</h3>
           <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-[15px] leading-relaxed">
-            <li>Back check on the Zaria price</li>
-            <li>Katsina: 12 stops with two researchers</li>
+            <li>Singa Market, Kano&apos;s supply hub: shop, wholesaler and distributor</li>
+            <li>Photograph the packs behind the 12g and 20g conflict</li>
           </ul>
         </Paper>
 
@@ -503,17 +504,14 @@ function FieldCanvas() {
           <h3 id="feed-title" className="font-semibold">Latest from the field</h3>
           <ul className="divide-y divide-eri-grey-4 overflow-hidden rounded-[16px] border border-eri-grey-5 bg-eri-white">
             {evidenceFeed.map((e) => (
-              <li key={`${e.researcher}-${e.time}`} className="flex items-center gap-4 p-3.5">
-                <div className="eri-photo relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px]">
-                  <Image src={PHOTO_MARKET} alt="" fill sizes="56px" className="object-cover" style={{ objectPosition: e.crop }} />
-                </div>
+              <li key={`${e.place}-${e.value}`} className="flex items-center gap-4 p-3.5">
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">
                     {e.value} <span className="font-normal text-eri-grey-11">· {e.stage.toLowerCase()} · {e.place}</span>
                   </p>
                   <p className="flex items-center gap-1 text-[13px] text-eri-grey-10">
                     <Pin size={13} />
-                    {e.researcher}, {e.time}
+                    {e.note}
                   </p>
                 </div>
                 <GradeChip grade={e.grade} />
@@ -539,7 +537,7 @@ type Format = (typeof formats)[number];
 function ReportCanvas() {
   const [accent, setAccent] = useState(accents[0].value);
   const [format, setFormat] = useState<Format>("One-pager");
-  const max = chain[chain.length - 1].price;
+  const max = Math.max(...markup.map((m) => m.value));
 
   return (
     <div className="grid gap-6 xl:grid-cols-[220px_minmax(0,1fr)]">
@@ -590,26 +588,26 @@ function ReportCanvas() {
           <article className="max-w-[760px] rounded-[4px] bg-eri-white p-10 font-sans shadow-[0_1px_2px_rgb(33_31_28/6%),0_14px_40px_rgb(33_31_28/10%)]">
             <div className="flex items-center justify-between text-[12px] text-eri-grey-10">
               <span className="font-semibold tracking-[0.06em]">[YOUR LOGO]</span>
-              <span>North West price trace, day 10</span>
+              <span>North West price trace, final</span>
             </div>
             <h2 className="mt-6 text-[32px] leading-[1.12] font-bold tracking-[-0.02em] text-[#141414]">
-              The markup happens at retail: shops add ₦22 to a ₦128 pack and sell 7% above the recommended price.
+              Your 12g pack sells at ₦{SHELF_PRICE} in five of the six markets we visited. Most of the margin is made in the shop.
             </h2>
-            <div className="mt-8 flex flex-col gap-3" role="img" aria-label="Median price by chain stage: distributor 118, wholesale 128, retail 150 naira">
-              <p className="text-[13px] font-semibold text-[#333]">Median price along the chain, your 35g pack</p>
-              {chain.map((c, i) => (
-                <div key={c.stage} className="grid grid-cols-[96px_minmax(0,1fr)_56px] items-center gap-3 text-[14px]">
-                  <span className="text-[#555]">{c.stage}</span>
-                  <span className="h-5 rounded-[3px]" style={{ width: `${(c.price / max) * 100}%`, background: accent, opacity: 0.4 + i * 0.3 }} />
-                  <span className={i === chain.length - 1 ? "font-bold" : ""}>₦{c.price}</span>
+            <div className="mt-8 flex flex-col gap-3" role="img" aria-label="Markup added at each link, your 12g pack: wholesale in Kaduna under 3 percent, wholesale in Kano about 7 percent, shops in Kaduna 11 to 18 percent, shops in Kano 25 percent">
+              <p className="text-[13px] font-semibold text-[#333]">Markup added at each link, your 12g pack</p>
+              {markup.map((m, i) => (
+                <div key={m.link} className="grid grid-cols-[120px_minmax(0,1fr)_72px] items-center gap-3 text-[14px]">
+                  <span className="text-[#555]">{m.link}</span>
+                  <span className="h-5 rounded-[3px]" style={{ width: `${Math.max((m.value / max) * 100, 3)}%`, background: accent, opacity: 0.4 + i * 0.3 }} />
+                  <span className={i === markup.length - 1 ? "font-bold" : ""}>{m.label}</span>
                 </div>
               ))}
             </div>
             <p className="mt-8 max-w-[62ch] text-[15px] leading-relaxed text-[#333]">
-              Kaduna runs highest at ₦155. Two Dala wholesalers link their rise to a distributor change. Competitor A holds at its ₦140 retail price. Based on 166 verified stops in Kano, Kaduna and Katsina.
+              Two hubs feed the region: Central Market in Kaduna and Singa Market in Kano. At Singa, Kano&apos;s hub, shops sell mostly by the roll. Kano moves more pack sizes, including the only 350g pack seen. One rival&apos;s supply route could not be traced in either state. Based on 14 interviews across six markets.
             </p>
             <div className="mt-8 flex justify-between border-t border-[#eee] pt-4 text-[12px] text-eri-grey-10">
-              <span>Every number links to its photos, place and time.</span>
+              <span>Every number links to its interview, market and grade.</span>
               <span className="inline-flex items-center gap-1 font-semibold text-eri-proof"><Shield size={13} />Verified by Eri</span>
             </div>
           </article>
@@ -683,6 +681,8 @@ export function StudyRoom({ question }: { question?: string }) {
         </button>
       </header>
 
+      <p className="border-b border-eri-grey-5 bg-eri-amber-tint/60 px-4 py-2 text-[13px] text-eri-ink sm:px-6">{EXAMPLE_NOTE}</p>
+
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <nav aria-label="Study file" className="hidden w-[248px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-eri-grey-5 bg-eri-grey-2 p-4 lg:flex">
           <p className="px-2 pb-2 text-[13px] font-semibold text-eri-grey-11">Study file</p>
@@ -713,7 +713,7 @@ export function StudyRoom({ question }: { question?: string }) {
           })}
           <div className="mt-auto rounded-[12px] bg-eri-white p-3 text-[13px] shadow-[0_1px_2px_rgb(33_31_28/6%)]">
             <p className="font-semibold">Study funds</p>
-            <p className="mt-0.5 text-eri-grey-10">Released to researchers as verified stops come in</p>
+            <p className="mt-0.5 text-eri-grey-10">Released to researchers as completed interviews come in</p>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-eri-grey-4">
               <div className="h-full rounded-full bg-eri-proof" style={{ width: stage === "shape" || stage === "approve" ? "0%" : stage === "field" ? "62%" : "100%" }} />
             </div>

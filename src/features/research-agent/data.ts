@@ -1,5 +1,10 @@
-// Demo data for the research agent prototype. Every figure here is sample
-// data for one illustrative study and must not be presented as a real result.
+// Data for the research agent example study.
+//
+// The findings are real: they come from Eri's 2026 non-dairy creamer
+// price trace in Kaduna and Kano (14 interviews across six markets). The
+// study was client work, so the client's brand, its rivals and every
+// business interviewed are anonymised. The people in the conversation
+// (the approver, the buyer) are illustrative.
 
 export type Grade = "verified" | "verbal" | "held" | "rejected";
 
@@ -10,16 +15,21 @@ export const gradeLabel: Record<Grade, string> = {
   rejected: "Rejected",
 };
 
-export const PHOTO_MARKET = "/images/report-page/ask-eri-image.jpg";
+// Field photograph from the Monochrome Lagos archive (Logo Oluwamuyiwa).
+export const PHOTO_FIELD = "/images/research-agent/monochrome-lagos-fabric-market.jpg";
+export const PHOTO_FIELD_CREDIT = "Monochrome Lagos";
 export const PHOTO_STREET = "/images/report-page/monochrome-image-large.jpg";
+
+export const EXAMPLE_NOTE =
+  "Example study. The findings are real, from Eri's 2026 creamer price trace in Kaduna and Kano, with brands and businesses anonymised. The people in the conversation are illustrative.";
 
 export const study = {
   title: "Creamer prices, North West",
   question:
-    "Are retailers in the North West selling our 35g creamer above the recommended ₦140?",
+    "How is our 12g creamer priced from distributor to shop in Kaduna and Kano, and how do our two main rivals compare?",
   approver: "Kemi A., Head of Trade Marketing",
-  stops: 180,
-  days: 10,
+  interviews: 14,
+  markets: 6,
 };
 
 export type StageId = "shape" | "approve" | "field" | "report";
@@ -40,45 +50,50 @@ export type StudyDoc = {
 export const studyFile: StudyDoc[] = [
   { name: "Study brief", stage: "shape", status: "Draft" },
   { name: "Proposal and quote", stage: "shape", status: "Draft" },
-  { name: "Collection template", stage: "shape", status: "Draft" },
-  { name: "Sample and quotas", stage: "shape", status: "Draft" },
+  { name: "Interview guide", stage: "shape", status: "Draft" },
+  { name: "Markets and chain links", stage: "shape", status: "Draft" },
   { name: "Consent and ethics note", stage: "approve", status: "Ready" },
   { name: "Approval and invoice", stage: "approve", status: "Waiting" },
   { name: "Fieldwork plan", stage: "field", status: "Live" },
-  { name: "Daily field report", stage: "field", status: "Day 6" },
-  { name: "Evidence feed", stage: "field", status: "129" },
-  { name: "QA log", stage: "field", status: "6 open" },
+  { name: "Field report", stage: "field", status: "Round 1" },
+  { name: "Evidence feed", stage: "field", status: "11" },
+  { name: "QA log", stage: "field", status: "2 open" },
   { name: "Topline", stage: "report", status: "Draft" },
   { name: "Final report and deck", stage: "report", status: "Draft" },
 ];
 
+// Interviews per state at the end of round 1. Kaduna finished, distributor
+// included; heavy rain slowed the first Kano round and Singa Market, Kano's
+// supply hub, was still to come.
 export const stateProgress = [
-  { state: "Kano", done: 58, planned: 70, health: "On track" },
-  { state: "Kaduna", done: 41, planned: 55, health: "On track" },
-  { state: "Katsina", done: 30, planned: 55, health: "Catching up" },
+  { state: "Kaduna", done: 7, planned: 7, health: "Complete" },
+  { state: "Kano", done: 4, planned: 7, health: "Catching up" },
 ] as const;
 
 export type Evidence = {
   value: string;
   stage: string;
   place: string;
-  researcher: string;
-  time: string;
+  note: string;
   grade: Grade;
-  crop: string;
 };
 
 export const evidenceFeed: Evidence[] = [
-  { value: "₦150", stage: "Retail", place: "Fagge, Kano", researcher: "ERI-4821", time: "10:42", grade: "verified", crop: "30% 60%" },
-  { value: "₦128", stage: "Wholesale", place: "Dala, Kano", researcher: "ERI-3302", time: "10:20", grade: "verbal", crop: "70% 40%" },
-  { value: "₦190", stage: "Retail", place: "Zaria, Kaduna", researcher: "ERI-2915", time: "Yesterday", grade: "held", crop: "50% 80%" },
-  { value: "₦118", stage: "Distributor", place: "Katsina", researcher: "ERI-2210", time: "09:55", grade: "verified", crop: "85% 55%" },
+  { value: "₦100 a unit", stage: "Retail", place: "Tarauni, Kano", note: "Bought at ₦800 a roll of ten", grade: "verified" },
+  { value: "₦15,900 a carton", stage: "Distributor", place: "Central Market, Kaduna", note: "Matches what two wholesalers pay", grade: "verified" },
+  { value: "₦16,000 a carton", stage: "Wholesale", place: "Kasuwa Bacci, Kaduna", note: "Recorded interview", grade: "verbal" },
+  { value: "₦19,200 a carton", stage: "Wholesale", place: "Laraban Mata, Kano", note: "Pack size conflicts with its distributor", grade: "held" },
 ];
 
-export const chain = [
-  { stage: "Distributor", price: 118 },
-  { stage: "Wholesale", price: 128 },
-  { stage: "Retail", price: 150 },
+// Markup added at each link for the client's 12g pack, from the recorded
+// buy and sell prices. Wholesale: ₦15,900 bought, up to ₦16,300 sold a
+// carton in Kaduna; ₦16,300 bought, ₦17,500 sold in Tarauni, Kano. Shops: a roll of ten bought at ₦850 to ₦900 (Kaduna) or ₦800
+// (Tarauni, Kano), each unit sold at ₦100.
+export const markup = [
+  { link: "Wholesale, Kaduna", label: "under 3%", value: 2.5 },
+  { link: "Wholesale, Kano", label: "about 7%", value: 7.4 },
+  { link: "Shop, Kaduna", label: "11 to 18%", value: 17.6 },
+  { link: "Shop, Kano", label: "25%", value: 25 },
 ];
 
-export const RRP = 140;
+export const SHELF_PRICE = 100;
