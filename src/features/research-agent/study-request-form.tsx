@@ -4,7 +4,7 @@ import { track } from "@vercel/analytics";
 import { useState, type FormEvent } from "react";
 
 import { Check } from "@/features/research-agent/icons";
-import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "@/lib/web3forms";
+import { STUDY_REQUEST_KEYS, WEB3FORMS_ENDPOINT } from "@/lib/web3forms";
 
 type Status = "idle" | "submitting" | "sent" | "error";
 
@@ -33,18 +33,18 @@ export function StudyRequestForm({ question }: { question: string }) {
     setStatus("submitting");
     setError("");
 
-    const payload = new FormData();
-    payload.append("access_key", WEB3FORMS_ACCESS_KEY);
-    payload.append("subject", `Study request: ${ask.slice(0, 70)} [Eri]`);
-    payload.append("from_name", "Eri Study Room");
-    payload.append("name", name);
-    payload.append("email", email);
-    payload.append(
-      "message",
-      [`Question: ${ask}`, `Company: ${company || "Not given"}`, `Source: /study`].join("\n"),
-    );
-
-    try {
+    const send = async (key: string) => {
+      const payload = new FormData();
+      payload.append("access_key", key);
+      payload.append("subject", `Study request: ${ask.slice(0, 70)} [Eri]`);
+      payload.append("from_name", "Eri Study Room");
+      payload.append("name", name);
+      payload.append("email", email);
+      payload.append("replyto", email);
+      payload.append(
+        "message",
+        [`Question: ${ask}`, `Company: ${company || "Not given"}`, `Source: /study`].join("\n"),
+      );
       const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: { Accept: "application/json" },
@@ -52,6 +52,12 @@ export function StudyRequestForm({ question }: { question: string }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.message || "Request failed");
+    };
+
+    try {
+      // One copy per inbox; the request counts as sent if any copy lands.
+      const results = await Promise.allSettled(STUDY_REQUEST_KEYS.map(send));
+      if (!results.some((r) => r.status === "fulfilled")) throw new Error("Request failed");
       setStatus("sent");
       track("study_request_submitted", { hasCompany: Boolean(company) });
     } catch {

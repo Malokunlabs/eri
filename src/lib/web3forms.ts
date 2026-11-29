@@ -8,3 +8,15 @@ export const WEB3FORMS_ACCESS_KEY =
   "59cb37c1-c48f-4a5f-86f8-40bf7ed949ef";
 
 export const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
+// Study requests go to everyone who picks them up (Logor, cc Promise).
+// Web3Forms sends each key's submissions to the inbox that key belongs to,
+// and CC is a paid feature, so we submit once per key instead.
+// Set NEXT_PUBLIC_STUDY_REQUEST_KEYS in Vercel to a comma-separated list of
+// keys: one created with logor@useeri.com, one with promise@useeri.com.
+export const STUDY_REQUEST_KEYS: string[] = (
+  process.env.NEXT_PUBLIC_STUDY_REQUEST_KEYS || WEB3FORMS_ACCESS_KEY
+)
+  .split(",")
+  .map((key) => key.trim())
+  .filter(Boolean);
