@@ -113,7 +113,7 @@ export function ProofPhotograph({
           Shelf price of a 12g creamer in five of the six markets Eri traced in Kaduna and Kano.
         </p>
       </div>
-      <figcaption className="pointer-events-none absolute left-3 top-3 rounded-full bg-eri-ink/60 px-2.5 py-1 text-[11px] font-medium text-eri-paper backdrop-blur-sm">
+      <figcaption className="pointer-events-none absolute left-3 top-3 rounded-full sm:bottom-3 sm:top-auto bg-eri-ink/60 px-2.5 py-1 text-[11px] font-medium text-eri-paper backdrop-blur-sm">
         Photo: {PHOTO_FIELD_CREDIT}
       </figcaption>
     </figure>
