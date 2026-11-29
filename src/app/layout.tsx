@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { MarketingChrome } from "@/components/layout/marketing-chrome";
 import { RebrandBanner } from "@/components/layout/rebrand-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { siteConfig } from "@/lib/site-config";
@@ -116,9 +117,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <RebrandBanner />
+        <MarketingChrome>
+          <RebrandBanner />
+        </MarketingChrome>
         {children}
-        <SiteFooter />
+        <MarketingChrome>
+          <SiteFooter />
+        </MarketingChrome>
       </body>
     </html>
   );

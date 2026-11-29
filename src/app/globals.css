@@ -34,6 +34,22 @@
 
   --background: var(--eri-color-white);
   --foreground: var(--eri-color-dark);
+
+  /*
+   * Research agent product (front door and study room).
+   * Coral marks proof and live state; ink carries primary actions;
+   * purple is reserved for selection.
+   */
+  --eri-color-ink: #211f1c;
+  --eri-color-ink-soft: #3a3733;
+  --eri-color-paper: #fbfaf7;
+  --eri-color-proof: #c94d21;
+  --eri-color-proof-tint: #fbe9e1;
+  --eri-color-amber: #855f00;
+  --eri-color-amber-tint: #f7ecd0;
+  --eri-color-reject: #a33a2e;
+  --eri-color-reject-tint: #f6e1de;
+  --eri-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
@@ -58,6 +74,16 @@
   --color-eri-grey-9: var(--eri-color-grey-9);
   --color-eri-grey-10: var(--eri-color-grey-10);
   --color-eri-grey-11: var(--eri-color-grey-11);
+  --color-eri-ink: var(--eri-color-ink);
+  --color-eri-ink-soft: var(--eri-color-ink-soft);
+  --color-eri-paper: var(--eri-color-paper);
+  --color-eri-proof: var(--eri-color-proof);
+  --color-eri-proof-tint: var(--eri-color-proof-tint);
+  --color-eri-amber: var(--eri-color-amber);
+  --color-eri-amber-tint: var(--eri-color-amber-tint);
+  --color-eri-reject: var(--eri-color-reject);
+  --color-eri-reject-tint: var(--eri-color-reject-tint);
+  --ease-eri-out: var(--eri-ease-out);
   --font-display: var(--font-family-eri-display);
   --font-sans: var(--font-family-eri-sans);
   --font-ui: var(--font-family-eri-ui);
@@ -219,6 +245,82 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .eri-float {
+    animation: none;
+  }
+}
+/* Research agent product: browser surfaces carry the design too. */
+.eri-app {
+  caret-color: var(--eri-color-proof);
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: var(--eri-color-grey-8) transparent;
+  scrollbar-width: thin;
+}
+
+.eri-app :focus-visible {
+  outline: 2px solid var(--eri-color-ink);
+  outline-offset: 2px;
+}
+
+.eri-app h1,
+.eri-app h2,
+.eri-app h3 {
+  text-wrap: balance;
+}
+
+.eri-app p {
+  text-wrap: pretty;
+}
+
+.eri-press {
+  transition-property: scale, background-color, color, border-color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: var(--eri-ease-out);
+}
+
+.eri-press:active {
+  scale: 0.96;
+}
+
+.eri-photo {
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+/* One authored moment: the proof mark is drawn onto the photograph once. */
+@keyframes eri-draw {
+  from {
+    stroke-dashoffset: var(--eri-draw-length, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes eri-pin {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    scale: 1;
+  }
+}
+
+.eri-draw {
+  stroke-dasharray: var(--eri-draw-length, 600);
+  animation: eri-draw 1100ms var(--eri-ease-out) 400ms both;
+}
+
+.eri-pin {
+  animation: eri-pin 520ms var(--eri-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eri-draw,
+  .eri-pin {
     animation: none;
   }
 }
