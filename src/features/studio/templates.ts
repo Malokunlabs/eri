@@ -15,6 +15,7 @@ const baseConsent = (topic: string) =>
 export const templates: Template[] = [
   {
     key: "price-trace",
+    example: { ask: "How much do shops add to the price of a 50g noodle pack, from distributor to kiosk?", where: "Onitsha Main Market and Ariaria, Aba" },
     name: "Price and shelf trace",
     forWho: "Brand, trade and category teams",
     summary:
@@ -32,7 +33,7 @@ export const templates: Template[] = [
     questions: [
       { id: "outlet_type", type: "single", label: "What kind of outlet is this?", required: true, options: ["Distributor", "Wholesaler", "Shop or supermarket", "Kiosk", "Open market stall", "Hawker"] },
       { id: "stocks", type: "single", label: "Do you sell the product here?", required: true, options: yesNo },
-      { id: "pack_size", type: "text", label: "Which pack sizes do you stock?", help: "Write each size you see, for example 12g, 20g, 400g tin.", showIf: { question: "stocks", equals: "Yes" } },
+      { id: "pack_size", type: "text", label: "Which pack sizes do you stock?", help: "Write each size you see, for example 50g sachet, 120g pack, 400g tin.", showIf: { question: "stocks", equals: "Yes" } },
       { id: "sell_price", type: "price", label: "What do you sell one pack of the main size for?", required: true, min: 0, max: 1000000, showIf: { question: "stocks", equals: "Yes" } },
       { id: "shelf_photo", type: "photo", label: "Photo of the product with its price", required: true, help: "Price tag or shelf label in the frame if there is one.", showIf: { question: "stocks", equals: "Yes" } },
       { id: "buy_price", type: "price", label: "What do you pay for the same pack when you restock?", min: 0, max: 1000000, showIf: { question: "stocks", equals: "Yes" } },
@@ -46,6 +47,7 @@ export const templates: Template[] = [
   },
   {
     key: "merchant-pulse",
+    example: { ask: "Why do traders in Computer Village keep two POS terminals?", where: "Ikeja, Lagos and Wuse Market, Abuja" },
     name: "Merchant pulse",
     forWho: "Fintech growth, distribution and risk teams",
     summary:
@@ -79,6 +81,7 @@ export const templates: Template[] = [
   },
   {
     key: "mystery-shopping",
+    example: { ask: "Do pharmacy attendants recommend our malaria brand when a customer asks for advice?", where: "40 pharmacies in Ibadan and Abeokuta" },
     name: "Mystery shopping",
     forWho: "Retail, pharmacy, telecom and banking teams",
     summary:
@@ -114,6 +117,7 @@ export const templates: Template[] = [
   },
   {
     key: "product-testing",
+    example: { ask: "Do mothers prefer the new cereal recipe over the current one?", where: "Homes in Port Harcourt and Enugu" },
     name: "Product testing and sampling",
     forWho: "Product, marketing and innovation teams",
     summary:
@@ -148,6 +152,7 @@ export const templates: Template[] = [
   },
   {
     key: "ux-testing",
+    example: { ask: "Can first-time users open a savings wallet without help?", where: "Students in Ilorin and Jos" },
     name: "UI and UX testing",
     forWho: "Product, design and growth teams",
     summary:

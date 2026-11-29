@@ -127,6 +127,9 @@ export type Template = {
   summary: string;
   defaultTitle: string;
   defaultQuestion: string;
+  // A worked example in a different city per template, so the product never
+  // leans on one case study.
+  example: { ask: string; where: string };
   minMinutes: number;
   consent: string;
   fieldGuide: string[];

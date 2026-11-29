@@ -158,7 +158,7 @@ export function PlacesTeam({ study, places, agents, assignments, canEdit }: {
           <a href={`mailto:logor@useeri.com?cc=promise@useeri.com&subject=${encodeURIComponent(`Eri field agents for ${study.title}`)}&body=${encodeURIComponent(`Study: ${study.title}\nPlaces: ${places.map((p) => `${p.market || p.area}, ${p.state} (${p.quota})`).join("; ")}\n`)}`} className={`${btn.secondary} mt-4 w-full`}>
             Request Eri field agents
           </a>
-          <p className="mt-2 text-[12px] text-eri-grey-10">Priced per completed, checked interview. You see the price before anything is booked.</p>
+          <p className="mt-2 text-[12px] text-eri-grey-10">From ₦2,800 per completed, checked interview, incentives included. You get a fixed quote before anything is booked.</p>
         </Card>
       </aside>
     </div>

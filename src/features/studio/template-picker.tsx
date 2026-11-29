@@ -57,10 +57,14 @@ export function TemplatePicker({ workspaceId, canEdit }: { workspaceId: string; 
                 <p className="text-[12px] font-medium text-eri-grey-10">{t.forWho}</p>
                 <h2 className="mt-1 font-display text-[24px] leading-tight font-semibold">{t.name}</h2>
                 <p className="mt-2 text-[14px] leading-relaxed text-eri-grey-11">{t.summary}</p>
-                <p className="mt-4 text-[13px] text-eri-grey-10">
+                <div className="mt-4 rounded-[12px] bg-eri-grey-2 p-3 text-[13px]">
+                  <p className="font-semibold text-eri-ink">&ldquo;{t.example.ask}&rdquo;</p>
+                  <p className="mt-0.5 text-eri-grey-10">{t.example.where}</p>
+                </div>
+                <p className="mt-3 mb-5 text-[13px] text-eri-grey-10">
                   {t.questions.length} questions · about {t.minMinutes + 2} minutes · captures {evidence.join(", ")}
                 </p>
-                <button type="button" disabled={!canEdit || busy !== null} onClick={() => create(t)} className={`${btn.primary} mt-5`}>
+                <button type="button" disabled={!canEdit || busy !== null} onClick={() => create(t)} className={`${btn.primary} mt-auto`}>
                   {busy === t.key ? "Setting up" : "Use this template"}
                 </button>
               </Card>

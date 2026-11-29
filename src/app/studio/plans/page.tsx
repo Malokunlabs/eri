@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { addOns, plans } from "@/features/studio/plans";
+import { fieldAddOns, overage, plans, researchAddOns, type AddOn } from "@/features/studio/plans";
 import { requireWorkspace } from "@/features/studio/server";
 import { StudioShell } from "@/features/studio/shell";
 import { btn, Card, PageTitle } from "@/features/studio/ui";
@@ -40,11 +40,23 @@ export default async function PlansPage() {
           );
         })}
       </ul>
-      <h2 className="mt-12 font-display text-[26px] font-semibold">Add Eri when you need it</h2>
+      <AddOnList title="Add Eri people when you need them" body="Book Eri and GU2K field agents for any place your own team cannot reach. They work in the same field app, so their interviews pass the same checks." items={fieldAddOns} />
+      <AddOnList title="Add Eri researchers" body="From Eri's 2026 rate card." items={researchAddOns} />
+      <p className="mt-8 text-[14px] text-eri-grey-11"><strong className="text-eri-ink">{overage.name}:</strong> {overage.price}. {overage.note}</p>
+      <p className="mt-2 text-[13px] text-eri-grey-10">Add-on prices are starting points. You get a fixed quote for your places and sample before anything is booked.</p>
+    </StudioShell>
+  );
+}
+
+function AddOnList({ title, body, items }: { title: string; body: string; items: AddOn[] }) {
+  return (
+    <section className="mt-12">
+      <h2 className="font-display text-[26px] font-semibold">{title}</h2>
+      <p className="mt-1 text-[14px] text-eri-grey-11">{body}</p>
       <ul className="mt-4 grid gap-3 md:grid-cols-2">
-        {addOns.map((a) => (
+        {items.map((a) => (
           <li key={a.name}>
-            <Card className="p-5">
+            <Card className="h-full p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-[16px] font-semibold">{a.name}</p>
                 <p className="text-[14px] font-semibold text-eri-grey-11">{a.price}</p>
@@ -54,6 +66,6 @@ export default async function PlansPage() {
           </li>
         ))}
       </ul>
-    </StudioShell>
+    </section>
   );
 }
