@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/lib/site-config";
+import { WEB3FORMS_ACCESS_KEY } from "@/lib/web3forms";
 
 const companyLinks = ["Home", "About", "Services", "FAQs"] as const;
 const exploreLinks = ["Case Studies", "Windows", "Reports"] as const;
@@ -82,9 +83,7 @@ export function SiteFooter() {
     setStatus("submitting");
     setFeedbackMsg("");
 
-    const accessKey =
-      process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
-      "59cb37c1-c48f-4a5f-86f8-40bf7ed949ef";
+    const accessKey = WEB3FORMS_ACCESS_KEY;
 
     try {
       const payload = new FormData();

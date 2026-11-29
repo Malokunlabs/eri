@@ -19,34 +19,46 @@ const faqs = [
     color: "bg-[#bd6446] text-eri-white",
   },
   {
+    question: "Can I run a study myself?",
+    answer:
+      "Yes. Describe what you need to know and where, and Eri plans the study, books vetted local researchers, pays them and checks every answer. You approve once and pay once. Start at useeri.com/studies.",
+    color: "bg-[#c5b2c6] text-eri-dark",
+  },
+  {
+    question: "Can I explore your data without commissioning a study?",
+    answer:
+      "Yes. Ask Eri lets you question the field evidence we already hold on how Lagos merchants buy, sell and run their businesses, at ask.useeri.com.",
+    color: "bg-[#945797] text-eri-white",
+  },
+  {
     question: "What happens after I reach out?",
     answer:
       "We clarify the question, agree the locations and evidence required, then return with a practical field plan and timeline.",
-    color: "bg-[#c5b2c6] text-eri-dark",
+    color: "bg-[#efc0ad] text-eri-dark",
   },
   {
     question: "How do you protect what you find?",
     answer:
       "Access is controlled, sensitive information is handled confidentially, and findings are shared only with the agreed project team.",
-    color: "bg-[#945797] text-eri-white",
+    color: "bg-[#bd6446] text-eri-white",
   },
   {
     question: "How quickly can a project start?",
     answer:
       "Most projects can begin shortly after the scope is confirmed. Timing depends on the locations, sample size and evidence required.",
-    color: "bg-[#efc0ad] text-eri-dark",
+    color: "bg-[#c5b2c6] text-eri-dark",
   },
   {
     question: "What industries do you work with?",
     answer:
       "We support fintech, retail, consumer goods, media, entertainment and other teams that need reliable ground-level intelligence.",
-    color: "bg-[#bd6446] text-eri-white",
+    color: "bg-[#945797] text-eri-white",
   },
   {
     question: "Can engagements be customised?",
     answer:
       "Yes. Every engagement is shaped around the question, audience, geography, evidence format and decision you need to make.",
-    color: "bg-[#c5b2c6] text-eri-dark",
+    color: "bg-[#efc0ad] text-eri-dark",
   },
 ] as const;
 

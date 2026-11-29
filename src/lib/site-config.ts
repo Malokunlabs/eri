@@ -1,16 +1,20 @@
 export const siteConfig = {
   name: "Eri",
-  title: "Eri — Ground-Level Field Intelligence Across Nigeria",
+  title: "Eri: Ground-Level Field Intelligence Across Nigeria",
   description:
     "Eri gathers verified ground truth across Nigeria through field teams, store audits, consumer interviews, and trade spend verification.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://useeri.africa",
-  alternateUrls: ["https://useeri.com"],
+  // useeri.com is the canonical domain. useeri.africa redirects here (see
+  // next.config.ts), so canonicals, the sitemap and structured data must
+  // never point at it.
+  url: "https://www.useeri.com",
+  alternateUrls: ["https://useeri.com", "https://useeri.africa"],
   askEriHref: process.env.NEXT_PUBLIC_ASK_ERI_URL || "https://ask.useeri.com",
   ogImage: "/images/about/folder.png",
   keywords: [
     "Eri",
-    "useeri.africa",
     "useeri.com",
+    "Run a study Nigeria",
+    "Self-serve market research Nigeria",
     "Field Intelligence Nigeria",
     "Market Research Nigeria",
     "Consumer Insights Africa",
@@ -23,11 +27,11 @@ export const siteConfig = {
   authors: [
     {
       name: "Eri",
-      url: "https://useeri.africa",
+      url: "https://www.useeri.com",
     },
   ],
   creator: "Eri",
-  twitterHandle: "@useeri_africa",
+  twitterHandle: "@Use_eri",
   contact: {
     address: "97 Adeola Odeku Street, Victoria Island, Lagos",
     phoneDisplay: "+234 814 297 0965",
