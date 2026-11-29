@@ -17,6 +17,7 @@ const evidenceLinks = [
 
 const navigationLinks = [
   { label: "Services", href: "/services" },
+  { label: "Run a study", href: "/studies" },
   { label: "Reports", href: "/reports" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
