@@ -10,6 +10,7 @@ import {
   type Grade,
 } from "@/features/research-agent/data";
 import { studyFaqs } from "@/features/research-agent/faq";
+import { StudyOffers } from "@/features/research-agent/study-offers";
 import {
   ArrowRight,
   Chat,
@@ -232,6 +233,8 @@ export function FrontDoor() {
             ))}
           </ul>
         </section>
+
+        <StudyOffers />
 
         <section id="doors" className="mx-auto w-full max-w-[1096px] px-4 pb-20 sm:px-6 lg:px-8 sm:pb-24">
           <h2 className="font-display text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[44px]">
