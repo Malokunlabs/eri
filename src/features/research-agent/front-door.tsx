@@ -2,7 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { SiteHeader } from "@/components/layout/site-header";
-import { PHOTO_MARKET, PHOTO_STREET } from "@/features/research-agent/data";
+import {
+  PHOTO_FIELD,
+  PHOTO_FIELD_CREDIT,
+  PHOTO_STREET,
+  gradeLabel,
+  type Grade,
+} from "@/features/research-agent/data";
 import {
   ArrowRight,
   Chat,
@@ -25,29 +31,35 @@ const steps = [
   { when: "Close", what: "Report, deck and dataset, every number linked to its proof", who: "Eri" },
 ];
 
-const ledger = [
+// Real entries from Eri's 2026 creamer price trace in Kaduna and Kano.
+// Brands and businesses are anonymised.
+const ledger: { figure: string; claim: string; how: string; grade: Grade }[] = [
   {
-    claim: "₦150 for a 35g creamer, 7% above the recommended price",
-    where: "Market stall, Fagge, Kano",
-    how: "Pack, price tag and shop front photographed; second visit matched",
-    crop: "70% 60%",
-    src: PHOTO_MARKET,
+    figure: "₦100",
+    claim: "Shelf price of a 12g creamer, in five of six markets visited",
+    how: "Shops interviewed and recorded with consent; at the sixth, Kano's hub, shops sell mostly by the roll",
+    grade: "verified",
   },
   {
-    claim: "“Customers want cash, not transfers, after 4pm”",
-    where: "POS agent, Aba",
-    how: "Recorded with consent, translated from Igbo, quote tied to its clip",
-    crop: "50% 72%",
-    src: PHOTO_STREET,
+    figure: "₦15,900",
+    claim: "Distributor's carton price, Central Market, Kaduna",
+    how: "Given by the distributor, and matched by what two wholesalers said they pay",
+    grade: "verified",
   },
   {
-    claim: "6 of 10 pharmacies had the product on the shelf",
-    where: "Mystery shop, Lekki",
-    how: "Receipt and shelf photo for every visit",
-    crop: "22% 55%",
-    src: PHOTO_MARKET,
+    figure: "12g or 20g?",
+    claim: "Two Kano wholesalers named a pack size their distributor does not stock",
+    how: "Held out of the numbers until the packs are photographed",
+    grade: "held",
   },
 ];
+
+const ledgerGrade: Record<Grade, string> = {
+  verified: "bg-eri-proof-tint text-eri-proof",
+  verbal: "bg-eri-grey-4 text-eri-grey-11",
+  held: "bg-eri-amber-tint text-eri-amber",
+  rejected: "bg-eri-reject-tint text-eri-reject",
+};
 
 export function ProofPhotograph({
   frame = "aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]",
@@ -60,11 +72,11 @@ export function ProofPhotograph({
     <figure className="relative m-0">
       <div className={`eri-photo relative overflow-hidden rounded-[20px] ${frame}`}>
         <Image
-          src={PHOTO_MARKET}
-          alt="A busy roadside market in black and white, traders and buyers between parked motorcycles"
+          src={PHOTO_FIELD}
+          alt="Two traders at a fabric stall in a Lagos market, between tall stacks of folded cloth, in black and white"
           fill
           sizes="(min-width: 1096px) 1032px, 100vw"
-          className="object-cover object-[50%_45%]"
+          className="object-cover object-[50%_60%]"
           priority={priority}
         />
         {/* The proof mark: a grease-pencil circle drawn onto the frame once. */}
@@ -76,8 +88,8 @@ export function ProofPhotograph({
         >
           <path
             className="eri-draw"
-            style={{ ["--eri-draw-length" as string]: "760" }}
-            d="M640 262c40-34 128-38 170-6 34 26 24 76-28 98-60 26-150 18-176-18-18-26-6-52 26-70M760 238l22-74"
+            style={{ ["--eri-draw-length" as string]: "560" }}
+            d="M548 226c-30-27-117-25-143 13-23 34-6 87 46 100 53 13 120-5 130-46 8-33-17-61-57-73"
             fill="none"
             stroke="var(--eri-color-coral)"
             strokeWidth="4"
@@ -91,18 +103,18 @@ export function ProofPhotograph({
         style={{ animationDelay: "1200ms" }}
       >
         <div className="flex items-baseline justify-between gap-3">
-          <span className="font-display text-[34px] leading-none font-semibold text-eri-ink">₦150</span>
+          <span className="font-display text-[34px] leading-none font-semibold text-eri-ink">₦100</span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-eri-proof-tint px-2.5 py-1 text-[12px] font-semibold text-eri-proof">
             <Shield size={14} />
             Verified
           </span>
         </div>
         <p className="mt-2 text-[14px] leading-snug text-eri-grey-11">
-          Retail price, 35g creamer. Market stall, Fagge, Kano. 10:42, researcher ERI-4821.
+          Shelf price of a 12g creamer in five of the six markets Eri traced in Kaduna and Kano.
         </p>
       </div>
-      <figcaption className="sr-only">
-        An example of a verified answer, pinned to the photograph it came from.
+      <figcaption className="pointer-events-none absolute left-3 top-3 rounded-full sm:bottom-3 sm:top-auto bg-eri-ink/60 px-2.5 py-1 text-[11px] font-medium text-eri-paper backdrop-blur-sm">
+        Photo: {PHOTO_FIELD_CREDIT}
       </figcaption>
     </figure>
   );
@@ -136,7 +148,7 @@ export function FrontDoor() {
                 name="q"
                 rows={2}
                 required
-                placeholder="Are retailers in the North West selling our 35g creamer above the recommended ₦140?"
+                placeholder="How is our 12g creamer priced from distributor to shop in Kaduna and Kano?"
                 className="min-h-[64px] flex-1 resize-none bg-transparent px-2 py-1.5 text-[18px] leading-normal text-eri-ink outline-none placeholder:text-eri-grey-10"
               />
               <button
@@ -201,30 +213,19 @@ export function FrontDoor() {
             <h2 className="max-w-[18ch] font-display text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[44px]">
               Open any number and see where it came from.
             </h2>
-            <p className="text-[14px] text-eri-grey-10">Sample entries from three kinds of study</p>
+            <p className="text-[14px] text-eri-grey-10">From a real creamer price trace in Kaduna and Kano, brands anonymised</p>
           </div>
           <ul className="mt-10 divide-y divide-eri-grey-5 border-y border-eri-grey-5">
             {ledger.map((row) => (
-              <li key={row.claim} className="grid gap-4 py-6 sm:grid-cols-[120px_minmax(0,1fr)_auto] sm:items-center sm:gap-8">
-                <div className="eri-photo relative aspect-[4/3] w-[120px] overflow-hidden rounded-[10px]">
-                  <Image
-                    src={row.src}
-                    alt=""
-                    fill
-                    sizes="120px"
-                    className="object-cover grayscale"
-                    style={{ objectPosition: row.crop }}
-                  />
-                </div>
+              <li key={row.claim} className="grid gap-3 py-6 sm:grid-cols-[180px_minmax(0,1fr)_auto] sm:items-center sm:gap-8">
+                <p className="font-display text-[34px] leading-none font-semibold tracking-[-0.02em]">{row.figure}</p>
                 <div className="min-w-0">
-                  <p className="font-display text-[22px] leading-snug font-semibold">{row.claim}</p>
-                  <p className="mt-1.5 text-[15px] text-eri-grey-11">
-                    {row.where}. {row.how}.
-                  </p>
+                  <p className="font-display text-[20px] leading-snug font-semibold">{row.claim}</p>
+                  <p className="mt-1.5 text-[15px] text-eri-grey-11">{row.how}.</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-eri-proof-tint px-3 py-1 text-[13px] font-semibold text-eri-proof sm:self-center">
-                  <Shield size={15} />
-                  Verified
+                <span className={`inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1 text-[13px] font-semibold sm:self-center ${ledgerGrade[row.grade]}`}>
+                  {row.grade === "verified" && <Shield size={15} />}
+                  {gradeLabel[row.grade]}
                 </span>
               </li>
             ))}
@@ -263,7 +264,7 @@ export function FrontDoor() {
                 ground. Spend and consent always wait for a person.
               </p>
               <pre className="mt-auto overflow-x-auto rounded-[14px] bg-eri-grey-3 p-4 font-mono text-[12px] leading-relaxed text-eri-ink-soft">
-{`eri.get_quote      → 180 stops, 10 days
+{`eri.get_quote      → 14 interviews, 6 markets
 eri.request_approval → waiting for Kemi
 event ← 50 new verified stops`}
               </pre>
