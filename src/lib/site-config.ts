@@ -31,7 +31,7 @@ export const siteConfig = {
     },
   ],
   creator: "Eri",
-  twitterHandle: "@Use_eri",
+  twitterHandle: "@use__eri",
   contact: {
     address: "97 Adeola Odeku Street, Victoria Island, Lagos",
     phoneDisplay: "+234 814 297 0965",
