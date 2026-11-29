@@ -1,0 +1,6 @@
+import { InterviewRunner } from "@/features/studio/field/runner";
+
+export default async function RunPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return <InterviewRunner studyId={id} />;
+}
