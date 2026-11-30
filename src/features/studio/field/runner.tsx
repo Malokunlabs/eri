@@ -30,6 +30,7 @@ export function InterviewRunner({ studyId }: { studyId: string }) {
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [qi, setQi] = useState(0);
   const [count, setCount] = useState(0);
   const started = useRef<{ at: string; lat: number | null; lng: number | null; acc: number | null } | null>(null);
 
@@ -75,6 +76,7 @@ export function InterviewRunner({ studyId }: { studyId: string }) {
     setMedia({});
     setPhone("");
     setError("");
+    setQi(0);
     setStep("questions");
     window.scrollTo(0, 0);
   }
@@ -106,7 +108,7 @@ export function InterviewRunner({ studyId }: { studyId: string }) {
     const missing = qs.find((q) => q.required && !answered(answers[q.id]));
     if (missing) {
       setError(`Answer "${missing.label}" before saving.`);
-      document.getElementById(`q-${missing.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setQi(qs.findIndex((x) => x.id === missing.id));
       return;
     }
     setSaving(true);
@@ -202,33 +204,71 @@ export function InterviewRunner({ studyId }: { studyId: string }) {
         </div>
       )}
 
-      {step === "questions" && (
-        <div className="mt-6 flex flex-col gap-7 pb-28">
-          {qs.map((q) => (
-            <div id={`q-${q.id}`} key={q.id}>
-              <QuestionField
-                q={q}
-                value={q.type === "photo" || q.type === "audio" ? (media[q.id] ? ({ evidenceId: media[q.id].evidenceId, url: media[q.id].url, kind: media[q.id].kind } satisfies MediaValue) : undefined) : answers[q.id]}
-                onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))}
-                onMedia={onMedia}
-              />
+      {step === "questions" && (() => {
+        // One question per screen: bigger targets, less scrolling in the sun,
+        // and the agent always knows how far along they are.
+        const total = qs.length + 1;
+        const at = Math.min(qi, total - 1);
+        const q = qs[at];
+        const last = at === total - 1;
+        const next = () => {
+          if (q && q.required && !answered(answers[q.id])) {
+            setError("This one needs an answer before you go on.");
+            return;
+          }
+          setError("");
+          setQi(at + 1);
+          window.scrollTo(0, 0);
+        };
+        return (
+          <div className="mt-5 flex flex-col gap-6 pb-32">
+            <div>
+              <div className="flex justify-between text-[12px] font-semibold text-eri-grey-10">
+                <span>{last ? "Last step" : `Question ${at + 1} of ${qs.length}`}</span>
+                <span>{Math.round((at / total) * 100)}%</span>
+              </div>
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-eri-grey-4">
+                <div className="h-full rounded-full bg-eri-proof transition-[width] duration-300" style={{ width: `${(at / total) * 100}%` }} />
+              </div>
             </div>
-          ))}
-          <fieldset className="flex flex-col gap-2 border-t border-eri-grey-5 pt-6">
-            <legend className="mb-2 text-[15px] font-semibold">Respondent phone (optional)</legend>
-            <p className="-mt-1 text-[13px] text-eri-grey-10">Only if they agree to a short call to check the interview happened. Never shown in reports.</p>
-            <input inputMode="tel" className="min-h-12 rounded-[12px] border border-eri-grey-6 bg-eri-white px-3 text-[16px]" value={phone} onChange={(e) => setPhone(e.target.value)} />
-          </fieldset>
-          <div className="fixed inset-x-0 bottom-0 border-t border-eri-grey-5 bg-eri-paper/95 p-3 backdrop-blur">
-            <div className="mx-auto flex max-w-[520px] flex-col gap-2">
-              {error && <Notice tone="error">{error}</Notice>}
-              <button type="button" disabled={saving} onClick={submit} className={`${btn.primary} min-h-13 w-full text-[16px]`}>
-                {saving ? "Saving" : "Save interview"}
-              </button>
+            {q ? (
+              <div id={`q-${q.id}`} key={q.id}>
+                <QuestionField
+                  q={q}
+                  value={q.type === "photo" || q.type === "audio" ? (media[q.id] ? ({ evidenceId: media[q.id].evidenceId, url: media[q.id].url, kind: media[q.id].kind } satisfies MediaValue) : undefined) : answers[q.id]}
+                  onChange={(v) => { setError(""); setAnswers((a) => ({ ...a, [q.id]: v })); }}
+                  onMedia={onMedia}
+                />
+              </div>
+            ) : (
+              <fieldset className="flex flex-col gap-2">
+                <legend className="mb-2 text-[16px] font-semibold">Respondent phone (optional)</legend>
+                <p className="-mt-1 text-[13px] text-eri-grey-10">Only if they agree to a short call to check the interview happened. Never shown in reports.</p>
+                <input inputMode="tel" className="min-h-12 rounded-[12px] border border-eri-grey-6 bg-eri-white px-3 text-[16px]" value={phone} onChange={(e) => setPhone(e.target.value)} />
+              </fieldset>
+            )}
+            <div className="fixed inset-x-0 bottom-0 border-t border-eri-grey-5 bg-eri-paper/95 p-3 backdrop-blur">
+              <div className="mx-auto flex max-w-[520px] flex-col gap-2">
+                {error && <Notice tone="error">{error}</Notice>}
+                <div className="flex gap-2">
+                  {at > 0 && (
+                    <button type="button" onClick={() => { setError(""); setQi(at - 1); }} className={`${btn.secondary} min-h-13 px-5 text-[16px]`}>Back</button>
+                  )}
+                  {last ? (
+                    <button type="button" disabled={saving} onClick={submit} className={`${btn.primary} min-h-13 flex-1 text-[16px]`}>
+                      {saving ? "Saving" : "Save interview"}
+                    </button>
+                  ) : (
+                    <button type="button" onClick={next} className={`${btn.primary} min-h-13 flex-1 text-[16px]`}>
+                      {q && !q.required && !answered(answers[q.id]) ? "Skip" : "Next"}
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {step === "saved" && (
         <div className="mt-8 text-center">
