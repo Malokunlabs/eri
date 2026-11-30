@@ -31,6 +31,21 @@ export function DesignEditor({ study, canEdit }: { study: Study; canEdit: boolea
   const [minMinutes, setMinMinutes] = useState(String(study.min_minutes));
   const [qs, setQs] = useState<Question[]>(study.instrument.questions ?? []);
   const [open, setOpen] = useState<string | null>(null);
+  const [dragId, setDragId] = useState<string | null>(null);
+
+  // Drag a question onto another to move it there. The arrow buttons stay
+  // for keyboard and touch users.
+  const dropOn = (targetId: string) =>
+    setQs((list) => {
+      if (!dragId || dragId === targetId) return list;
+      const from = list.findIndex((q) => q.id === dragId);
+      const to = list.findIndex((q) => q.id === targetId);
+      if (from < 0 || to < 0) return list;
+      const next = [...list];
+      const [item] = next.splice(from, 1);
+      next.splice(to, 0, item);
+      return next;
+    });
   const [preview, setPreview] = useState<Record<string, unknown>>({});
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
@@ -129,8 +144,15 @@ export function DesignEditor({ study, canEdit }: { study: Study; canEdit: boolea
           </div>
           <ol className="mt-4 flex flex-col gap-3">
             {qs.map((q, i) => (
-              <li key={q.id}>
-                <Card className="p-4">
+              <li
+                key={q.id}
+                draggable={canEdit && open !== q.id}
+                onDragStart={(e) => { setDragId(q.id); e.dataTransfer.effectAllowed = "move"; }}
+                onDragOver={(e) => { if (dragId) { e.preventDefault(); dropOn(q.id); } }}
+                onDragEnd={() => setDragId(null)}
+                className={dragId === q.id ? "opacity-50" : ""}
+              >
+                <Card className={`p-4 ${canEdit && open !== q.id ? "cursor-grab active:cursor-grabbing" : ""}`}>
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-eri-grey-4 text-[12px] font-semibold text-eri-grey-11">{i + 1}</span>
                     <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setOpen(open === q.id ? null : q.id)} aria-expanded={open === q.id}>

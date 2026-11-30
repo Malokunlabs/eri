@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -57,18 +57,43 @@ export function MobileMenu({ variant = "dark" }: MobileMenuProps) {
     };
   }, [isOpen]);
 
-  // Close on Escape key
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  // Close on Escape, keep Tab inside the open drawer, and hand focus back to
+  // the menu button when it closes.
   useEffect(() => {
     if (!isOpen) return;
+    const toggle = toggleRef.current;
+    const focusables = () =>
+      Array.from(drawerRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []);
+    const t = window.setTimeout(() => focusables()[0]?.focus(), 50);
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setIsOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (list.length === 0) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     }
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("keydown", handleKeyDown);
+      toggle?.focus();
+    };
   }, [isOpen]);
 
   const isEvidenceActive = evidenceLinks.some((link) => link.href === pathname);
@@ -77,6 +102,7 @@ export function MobileMenu({ variant = "dark" }: MobileMenuProps) {
     <div className="md:hidden">
       {/* Hamburger Toggle Button */}
       <button
+        ref={toggleRef}
         type="button"
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
@@ -114,6 +140,7 @@ export function MobileMenu({ variant = "dark" }: MobileMenuProps) {
           <AnimatePresence>
             {isOpen && (
               <motion.div
+                ref={drawerRef}
                 id="mobile-navigation"
                 role="dialog"
                 aria-modal="true"

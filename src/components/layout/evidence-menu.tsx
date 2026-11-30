@@ -17,6 +17,8 @@ type EvidenceMenuProps = {
 export function EvidenceMenu({ variant = "dark" }: EvidenceMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const items = () => Array.from(menuRef.current?.querySelectorAll<HTMLAnchorElement>("#evidence-menu a") ?? []);
   const pathname = usePathname();
   const isLight = variant === "light";
   const isEvidenceActive = evidenceLinks.some(
@@ -37,6 +39,7 @@ export function EvidenceMenu({ variant = "dark" }: EvidenceMenuProps) {
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsOpen(false);
+        buttonRef.current?.focus();
       }
     }
 
@@ -55,12 +58,31 @@ export function EvidenceMenu({ variant = "dark" }: EvidenceMenuProps) {
       className="relative"
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
+      onBlur={(e) => {
+        // Close when keyboard focus leaves the menu entirely.
+        if (!menuRef.current?.contains(e.relatedTarget as Node | null)) setIsOpen(false);
+      }}
+      onKeyDown={(e) => {
+        const list = items();
+        const at = list.indexOf(document.activeElement as HTMLAnchorElement);
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          setIsOpen(true);
+          requestAnimationFrame(() => items()[Math.min(at + 1, list.length - 1)]?.focus());
+        } else if (e.key === "ArrowUp" && at >= 0) {
+          e.preventDefault();
+          if (at === 0) buttonRef.current?.focus();
+          else list[at - 1]?.focus();
+        }
+      }}
     >
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={isOpen}
         aria-controls="evidence-menu"
-        onClick={() => setIsOpen(true)}
+        aria-haspopup="true"
+        onClick={() => setIsOpen((open) => !open)}
         className={`flex items-center gap-1 rounded-sm font-display text-[15px] font-semibold leading-[1.2] whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 lg:text-[16px] xl:text-[18px] ${
           isLight
             ? isEvidenceActive
