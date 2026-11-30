@@ -72,7 +72,7 @@ const jsonLd = {
       "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       url: siteConfig.url,
-      sameAs: ["https://x.com/use__eri", "https://ask.useeri.com"],
+      sameAs: ["https://x.com/use__eri", "https://www.instagram.com/use__eri_/", "https://ask.useeri.com"],
       logo: `${siteConfig.url}/logo/header/reworked-logo-orange.svg`,
       description: siteConfig.description,
       email: siteConfig.contact.email,
