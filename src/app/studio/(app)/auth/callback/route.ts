@@ -13,5 +13,5 @@ export async function GET(request: NextRequest) {
   const { error } = await supabase.auth.exchangeCodeForSession(code);
   if (error) return NextResponse.redirect(new URL("/studio/login?error=link", url.origin));
   await supabase.rpc("accept_invites");
-  return NextResponse.redirect(new URL("/studio", url.origin));
+  return NextResponse.redirect(new URL("/studio/home", url.origin));
 }

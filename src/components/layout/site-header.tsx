@@ -12,6 +12,7 @@ import { siteConfig } from "@/lib/site-config";
 const navigation = [
   { label: "Services", href: "/services" },
   { label: "Run a study", href: "/studies" },
+  { label: "Studio", href: "/studio" },
   { label: "Reports", href: "/reports" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
