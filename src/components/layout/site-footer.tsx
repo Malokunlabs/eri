@@ -8,45 +8,50 @@ import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/lib/site-config";
 import { WEB3FORMS_ACCESS_KEY } from "@/lib/web3forms";
 
-const companyLinks = ["Home", "About", "Services", "FAQs"] as const;
-const exploreLinks = ["Case Studies", "Windows", "Reports"] as const;
+type FooterLink = { label: string; href: string; external?: boolean };
+
+// Every public surface of useeri.com, grouped the way buyers look for them.
+const linkGroups: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Products",
+    links: [
+      { label: "Run a study", href: "/studies" },
+      { label: "Eri Studio", href: "/studio" },
+      { label: "Ask Eri", href: siteConfig.askEriHref, external: true },
+      { label: "Check a researcher", href: "/check" },
+    ],
+  },
+  {
+    title: "Explore",
+    links: [
+      { label: "Reports", href: "/reports" },
+      { label: "Case Studies", href: "/case-studies" },
+      { label: "Windows", href: "/insights" },
+      { label: "Video Diaries", href: "/video-diaries" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Services", href: "/services" },
+      { label: "FAQs", href: "/#faqs" },
+      { label: "Contact", href: "/contact" },
+      { label: "Studio sign in", href: "/studio/login" },
+    ],
+  },
+];
+
+// Only profiles we can confirm are linked; add LinkedIn and Instagram once their URLs are set.
 const socialLinks = [
-  { label: "X", icon: "/icons/social-media-icons/twitter.svg", size: 32 },
-  {
-    label: "LinkedIn",
-    icon: "/icons/social-media-icons/linkedin.svg",
-    size: 32,
-  },
-  {
-    label: "Instagram",
-    icon: "/icons/social-media-icons/instagram.svg",
-    size: 40,
-  },
-  {
-    label: "WhatsApp",
-    icon: "/icons/social-media-icons/Whatsapp.svg",
-    size: 40,
-  },
+  { label: "Eri on X", icon: "/icons/social-media-icons/twitter.svg", size: 32, href: "https://x.com/use__eri" },
+  { label: "Eri on WhatsApp", icon: "/icons/social-media-icons/Whatsapp.svg", size: 40, href: siteConfig.contact.whatsappHref },
 ] as const;
 
-const linkHrefMap: Record<string, string> = {
-  Home: "/",
-  About: "/about",
-  Services: "/services",
-  "Case Studies": "/case-studies",
-  Windows: "/insights",
-  "Video Diaries": "/video-diaries",
-  Reports: "/reports",
-  Contact: "/contact",
-};
+const linkClass =
+  "rounded-sm transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-eri-white";
 
-function FooterLinkGroup({
-  title,
-  links,
-}: {
-  title: string;
-  links: readonly string[];
-}) {
+function FooterLinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
       <h3 className="font-display text-[16px] font-semibold leading-tight sm:text-[18px]">
@@ -54,13 +59,16 @@ function FooterLinkGroup({
       </h3>
       <ul className="mt-3 space-y-3 text-[13px] leading-tight sm:text-[15px]">
         {links.map((link) => (
-          <li key={link}>
-            <Link
-              href={linkHrefMap[link] || "#"}
-              className="rounded-sm transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-eri-white"
-            >
-              {link}
-            </Link>
+          <li key={link.label}>
+            {link.external ? (
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {link.label} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <Link href={link.href} className={linkClass}>
+                {link.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>
@@ -216,8 +224,8 @@ export function SiteFooter() {
           )}
         </section>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 sm:mt-32 sm:grid-cols-3 sm:gap-y-12 lg:grid-cols-[1.4fr_0.7fr_0.8fr_1fr_auto] lg:gap-12">
-          <div className="sm:col-span-3 lg:col-span-1">
+        <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 sm:mt-32 sm:grid-cols-4 sm:gap-y-12 lg:grid-cols-[1.3fr_0.8fr_0.8fr_0.8fr_1fr] lg:gap-12">
+          <div className="col-span-2 sm:col-span-4 lg:col-span-1">
             <Image
               src="/logo/header/reworked-white.svg"
               alt="Eri, a Malokun Labs company"
@@ -236,10 +244,11 @@ export function SiteFooter() {
             </a>
           </div>
 
-          <FooterLinkGroup title="Company" links={companyLinks} />
-          <FooterLinkGroup title="Explore" links={exploreLinks} />
+          {linkGroups.map((g) => (
+            <FooterLinkGroup key={g.title} title={g.title} links={g.links} />
+          ))}
 
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h3 className="font-display text-[16px] font-semibold leading-tight sm:text-[18px]">
               Contact
             </h3>
@@ -262,32 +271,20 @@ export function SiteFooter() {
                 </a>
               </p>
             </div>
-          </div>
-
-          <div className="flex items-start justify-between gap-3 sm:col-span-3 sm:justify-start lg:col-span-1 lg:justify-end">
-            {socialLinks.map((social) => (
-              <Link
-                key={social.label}
-                href={
-                  social.label === "WhatsApp"
-                    ? siteConfig.contact.whatsappHref
-                    : "#"
-                }
-                {...(social.label === "WhatsApp"
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                aria-label={social.label}
-                className="flex size-10 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-eri-white"
-              >
-                <Image
-                  src={social.icon}
-                  alt=""
-                  width={social.size}
-                  height={social.size}
-                  className="h-auto w-7 shrink-0 sm:w-auto"
-                />
-              </Link>
-            ))}
+            <div className="mt-5 flex items-center gap-2">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="flex size-10 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-eri-white"
+                >
+                  <Image src={social.icon} alt="" width={social.size} height={social.size} className="h-auto w-7 shrink-0" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -303,8 +300,8 @@ export function SiteFooter() {
           <div className="absolute inset-x-0 bottom-5 z-30 hidden items-center justify-between border-b border-eri-bone pb-4 font-display text-[10px] sm:bottom-12 sm:z-10 sm:text-[14px] lg:bottom-auto lg:top-[650px] lg:flex">
             <div className="flex items-center gap-4 sm:gap-8">
               <span>© {new Date().getFullYear()} ERI</span>
-              <Link href="#" className="transition-opacity hover:opacity-70">
-                Privacy Policy
+              <Link href="/llms.txt" className="transition-opacity hover:opacity-70">
+                For AI assistants
               </Link>
             </div>
             <Link

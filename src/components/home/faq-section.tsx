@@ -67,8 +67,9 @@ export function FaqSection() {
 
   return (
     <section
+      id="faqs"
       aria-label="Frequently asked questions"
-      className="overflow-x-clip bg-eri-white pb-14 pt-14 text-eri-dark lg:pb-16 lg:pt-37"
+      className="scroll-mt-24 overflow-x-clip bg-eri-white pb-14 pt-14 text-eri-dark lg:pb-16 lg:pt-37"
     >
       <Container>
         <div className="mb-8 lg:hidden">
