@@ -28,6 +28,7 @@ import {
   Share,
   Shield,
 } from "@/features/research-agent/icons";
+import { StudyRequestForm } from "@/features/research-agent/study-request-form";
 
 /* ------------------------------------------------------------------ */
 /* Small shared pieces                                                  */
@@ -119,19 +120,39 @@ function Paper({ children, className = "" }: { children: ReactNode; className?: 
 /* Conversation per stage                                               */
 /* ------------------------------------------------------------------ */
 
+function ExampleDivider() {
+  return (
+    <p className="flex items-center gap-3 text-[12px] font-medium text-eri-grey-10">
+      <span className="h-px flex-1 bg-eri-grey-5" />
+      How a study runs, using a real one
+      <span className="h-px flex-1 bg-eri-grey-5" />
+    </p>
+  );
+}
+
 function Conversation({
   stage,
   question,
   goTo,
 }: {
   stage: StageId;
-  question: string;
+  question?: string;
   goTo: (s: StageId) => void;
 }) {
   if (stage === "shape") {
     return (
       <>
-        <FromYou>{question}</FromYou>
+        {question && (
+          <>
+            <FromYou>{question}</FromYou>
+            <FromEri>
+              <p>I can plan that. Leave your details and the Eri team will send you a study plan and a fixed quote before anything starts.</p>
+            </FromEri>
+            <StudyRequestForm question={question} />
+            <ExampleDivider />
+          </>
+        )}
+        <FromYou>{study.question}</FromYou>
         <FromEri>
           <p>I can find out. Which states matter most, and do you want each link traced on its own, so you can see where the margin is added?</p>
         </FromEri>
@@ -189,6 +210,10 @@ function Conversation({
       <FromEri>
         <p>Done. The one-pager, deck and social cards now open with that line.</p>
       </FromEri>
+      <FromEri>
+        <p>Want this for your own question?</p>
+      </FromEri>
+      <StudyRequestForm question="" />
     </>
   );
 }
@@ -636,7 +661,7 @@ function ReportCanvas() {
 
 export function StudyRoom({ question }: { question?: string }) {
   const [stage, setStage] = useState<StageId>("shape");
-  const asked = question?.trim() ? question.trim() : study.question;
+  const asked = question?.trim() || undefined;
   const stageIndex = stages.findIndex((s) => s.id === stage);
 
   return (

@@ -9,6 +9,8 @@ import {
   gradeLabel,
   type Grade,
 } from "@/features/research-agent/data";
+import { studyFaqs } from "@/features/research-agent/faq";
+import { StudyOffers } from "@/features/research-agent/study-offers";
 import {
   ArrowRight,
   Chat,
@@ -232,6 +234,8 @@ export function FrontDoor() {
           </ul>
         </section>
 
+        <StudyOffers />
+
         <section id="doors" className="mx-auto w-full max-w-[1096px] px-4 pb-20 sm:px-6 lg:px-8 sm:pb-24">
           <h2 className="font-display text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[44px]">
             Start wherever you already work.
@@ -283,6 +287,25 @@ event ← 50 new verified stops`}
                 <span className="self-end rounded-[14px] rounded-br-[4px] bg-eri-grey-3 px-3 py-2">How much is a bag of rice in Mile 12 today?</span>
                 <span className="self-start rounded-[14px] rounded-bl-[4px] bg-eri-proof-tint px-3 py-2 text-eri-ink">5 traders checked by 2pm. Photos attached.</span>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="questions" aria-labelledby="questions-heading" className="border-t border-eri-grey-5">
+          <div className="mx-auto grid w-full max-w-[1096px] gap-8 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:px-8 sm:py-24">
+            <h2 id="questions-heading" className="font-display text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[44px]">
+              Questions people ask first.
+            </h2>
+            <div className="divide-y divide-eri-grey-5 border-y border-eri-grey-5">
+              {studyFaqs.map((faq) => (
+                <details key={faq.question} className="group py-5">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[18px] font-semibold [&::-webkit-details-marker]:hidden">
+                    {faq.question}
+                    <span aria-hidden="true" className="text-[22px] leading-none text-eri-grey-9 transition-transform duration-200 group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-2 max-w-[64ch] text-[16px] leading-relaxed text-eri-grey-11">{faq.answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

@@ -21,16 +21,14 @@ import {
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title:
-    "Eri — Ground-Level Field Intelligence & Market Research Across Nigeria and the world",
+  title: "Eri: Ground-Level Field Intelligence and Market Research in Nigeria",
   description:
     "We go to the places our clients can't be, and report back verified ground truth. Field interviews, retail store audits, consumer evidence, and trade spend tracking across Nigeria.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title:
-      "Eri — Ground-Level Field Intelligence & Market Research Across Nigeria and the world",
+    title: "Eri: Ground-Level Field Intelligence and Market Research in Nigeria",
     description:
       "We go to the places our clients can't be, and report back verified ground truth across Nigeria.",
     url: "/",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 
 import { MarketingChrome } from "@/components/layout/marketing-chrome";
 import { RebrandBanner } from "@/components/layout/rebrand-banner";
@@ -71,7 +72,7 @@ const jsonLd = {
       "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       url: siteConfig.url,
-      sameAs: ["https://useeri.africa", "https://useeri.com"],
+      sameAs: ["https://x.com/use__eri", "https://ask.useeri.com"],
       logo: `${siteConfig.url}/logo/header/reworked-logo-orange.svg`,
       description: siteConfig.description,
       email: siteConfig.contact.email,
@@ -124,6 +125,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MarketingChrome>
           <SiteFooter />
         </MarketingChrome>
+        <Analytics />
       </body>
     </html>
   );
