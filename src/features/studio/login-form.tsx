@@ -41,14 +41,14 @@ export function LoginForm({ linkError }: { linkError: boolean }) {
       return;
     }
     await supabase.rpc("accept_invites");
-    router.replace("/studio");
+    router.replace("/studio/home");
     router.refresh();
   }
 
   return (
     <div className="eri-app grid min-h-dvh bg-eri-paper text-eri-ink lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div className="flex flex-col px-5 py-8 sm:px-10">
-        <Wordmark href="/" />
+        <Wordmark href="/studio" />
         <div className="my-auto w-full max-w-[400px] py-12">
           <h1 className="font-display text-[38px] leading-[1.05] font-semibold tracking-[-0.02em]">
             Run your own study. Keep the proof.

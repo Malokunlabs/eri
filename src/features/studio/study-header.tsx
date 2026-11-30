@@ -44,7 +44,7 @@ export function StudyHeader({ study, canEdit, ready }: { study: Study; canEdit: 
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <Link href="/studio" className="text-[13px] font-medium text-eri-grey-10 hover:text-eri-ink">All studies</Link>
+          <Link href="/studio/home" className="text-[13px] font-medium text-eri-grey-10 hover:text-eri-ink">All studies</Link>
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <h1 className="font-display text-[30px] leading-tight font-semibold tracking-[-0.02em] sm:text-[36px]">{study.title}</h1>
             <StudyBadge status={study.status} />

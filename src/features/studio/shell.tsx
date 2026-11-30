@@ -5,7 +5,7 @@ import { SignOutButton } from "@/features/studio/sign-out";
 import { Wordmark } from "@/features/studio/ui";
 
 const nav = [
-  { href: "/studio", label: "Studies" },
+  { href: "/studio/home", label: "Studies" },
   { href: "/studio/team", label: "Field team" },
   { href: "/studio/plans", label: "Plans" },
 ];

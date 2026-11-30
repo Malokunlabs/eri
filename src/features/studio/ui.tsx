@@ -122,7 +122,7 @@ export function Notice({ tone = "info", children }: { tone?: "info" | "error" | 
 export const naira = (n: number) =>
   `₦${Math.round(n).toLocaleString("en-NG")}`;
 
-export function Wordmark({ href = "/studio", label = "Studio" }: { href?: string; label?: string }) {
+export function Wordmark({ href = "/studio/home", label = "Studio" }: { href?: string; label?: string }) {
   return (
     <Link href={href} className="flex items-center gap-2 font-display text-[20px] font-semibold tracking-[-0.01em]">
       <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-eri-ink text-[14px] text-eri-paper">e</span>

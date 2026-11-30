@@ -30,13 +30,13 @@ export async function requireMember() {
 
 export async function requireWorkspace() {
   const ctx = await requireMember();
-  if (!ctx.workspace) redirect("/studio");
+  if (!ctx.workspace) redirect("/studio/home");
   return { ...ctx, workspace: ctx.workspace };
 }
 
 export async function loadStudy(id: string) {
   const ctx = await requireWorkspace();
   const { data: study } = await ctx.supabase.from("studies").select("*").eq("id", id).maybeSingle();
-  if (!study) redirect("/studio");
+  if (!study) redirect("/studio/home");
   return { ...ctx, study: study as Study };
 }
