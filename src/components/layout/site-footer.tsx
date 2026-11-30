@@ -42,9 +42,10 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
   },
 ];
 
-// Only profiles we can confirm are linked; add LinkedIn and Instagram once their URLs are set.
+// Only profiles we can confirm are linked; add LinkedIn once its URL is set.
 const socialLinks = [
   { label: "Eri on X", icon: "/icons/social-media-icons/twitter.svg", size: 32, href: "https://x.com/use__eri" },
+  { label: "Eri on Instagram", icon: "/icons/social-media-icons/instagram.svg", size: 40, href: "https://www.instagram.com/use__eri_/" },
   { label: "Eri on WhatsApp", icon: "/icons/social-media-icons/Whatsapp.svg", size: 40, href: siteConfig.contact.whatsappHref },
 ] as const;
 
