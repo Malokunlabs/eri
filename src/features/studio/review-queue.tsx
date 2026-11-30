@@ -61,7 +61,10 @@ export function ReviewQueue(props: {
   const list = interviews.filter((i) =>
     filter === "all" ? true : filter === "flagged" ? i.flag_count > 0 && i.status === "pending" : i.status === filter,
   );
-  const open = interviews.find((i) => i.id === openId) ?? null;
+  // On wide screens the first interview is always open; on phones the list
+  // shows until one is tapped.
+  const selectedId = openId && list.some((i) => i.id === openId) ? openId : list[0]?.id ?? null;
+  const open = interviews.find((i) => i.id === selectedId) ?? null;
   const counts: Record<Filter, number> = {
     pending: interviews.filter((i) => i.status === "pending").length,
     flagged: interviews.filter((i) => i.flag_count > 0 && i.status === "pending").length,
@@ -91,8 +94,10 @@ export function ReviewQueue(props: {
     if (error) setError(error.message);
     else {
       setNote("");
-      const nextOpen = list.find((i) => !ids.includes(i.id) && i.status === "pending");
-      setOpenId(nextOpen?.id ?? null);
+      const at = list.findIndex((i) => i.id === selectedId);
+      const rest = list.filter((i) => !ids.includes(i.id));
+      const nextOpen = rest[Math.min(Math.max(at, 0), rest.length - 1)];
+      setOpenId(openId ? nextOpen?.id ?? null : null);
       router.refresh();
     }
   }
@@ -116,6 +121,35 @@ export function ReviewQueue(props: {
     router.refresh();
   }
 
+  // Keyboard review: J/K or arrows to move, A accept, H hold, R reject, B back-check.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const t = e.target as HTMLElement | null;
+      if (e.metaKey || e.ctrlKey || e.altKey || busy) return;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      const at = list.findIndex((i) => i.id === selectedId);
+      const move = (d: number) => {
+        const next = list[Math.min(list.length - 1, Math.max(0, at + d))];
+        if (!next) return;
+        e.preventDefault();
+        setOpenId(next.id);
+        setShowPhone(false);
+        document.getElementById(`iv-${next.id}`)?.scrollIntoView({ block: "nearest" });
+      };
+      const k = e.key.toLowerCase();
+      if (k === "j" || e.key === "ArrowDown") move(1);
+      else if (k === "k" || e.key === "ArrowUp") move(-1);
+      else if (open && !backchecks.some((c) => c.interview_id === open.id && c.status === "open")) {
+        if (k === "a") { e.preventDefault(); review([open.id], "accepted"); }
+        else if (k === "h") { e.preventDefault(); review([open.id], "held"); }
+        else if (k === "r") { e.preventDefault(); review([open.id], "rejected"); }
+        else if (k === "b") { e.preventDefault(); backcheck(open); }
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   const clean = interviews.filter((i) => i.status === "pending" && i.flag_count === 0).map((i) => i.id);
 
   if (interviews.length === 0) {
@@ -124,7 +158,7 @@ export function ReviewQueue(props: {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
-      <div className="flex flex-col gap-3">
+      <div className={`${openId ? "hidden lg:flex" : "flex"} flex-col gap-3`}>
         <div className="flex flex-wrap gap-1.5">
           {(["pending", "flagged", "held", "accepted", "rejected", "all"] as Filter[]).map((f) => (
             <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f}
@@ -139,13 +173,16 @@ export function ReviewQueue(props: {
           </button>
         )}
         {error && <Notice tone="error">{error}</Notice>}
-        <ul className="flex max-h-[70vh] flex-col gap-2 overflow-y-auto pr-1">
+        <p className="hidden text-[12px] text-eri-grey-10 lg:block">
+          Keys: <kbd className="font-semibold">J</kbd>/<kbd className="font-semibold">K</kbd> move · <kbd className="font-semibold">A</kbd> accept · <kbd className="font-semibold">H</kbd> hold · <kbd className="font-semibold">R</kbd> reject · <kbd className="font-semibold">B</kbd> back-check
+        </p>
+        <ul role="listbox" aria-label="Interviews" className="flex max-h-[70vh] flex-col gap-2 overflow-y-auto pr-1">
           {list.map((i) => {
             const p = place(i.place_id);
             return (
-              <li key={i.id}>
+              <li key={i.id} id={`iv-${i.id}`} role="option" aria-selected={selectedId === i.id}>
                 <button type="button" onClick={() => { setOpenId(i.id); setShowPhone(false); }}
-                  className={`w-full rounded-[14px] border p-3 text-left ${openId === i.id ? "border-eri-ink bg-eri-white" : "border-eri-grey-5 bg-eri-white hover:border-eri-grey-8"}`}>
+                  className={`w-full rounded-[14px] border p-3 text-left ${selectedId === i.id ? "border-eri-ink bg-eri-white" : "border-eri-grey-5 bg-eri-white hover:border-eri-grey-8"}`}>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[14px] font-semibold">{agentName(i.agent_id)}</span>
                     <ReviewBadge status={i.status} />
@@ -162,7 +199,10 @@ export function ReviewQueue(props: {
         </ul>
       </div>
 
-      <div>
+      <div className={openId ? "" : "hidden lg:block"}>
+        {openId && (
+          <button type="button" onClick={() => setOpenId(null)} className={`${btn.quiet} mb-3 lg:hidden`}>← All interviews</button>
+        )}
         {!open ? (
           <Card className="p-8 text-center text-[15px] text-eri-grey-10">Pick an interview to check its answers, evidence and flags.</Card>
         ) : (
@@ -236,15 +276,15 @@ export function ReviewQueue(props: {
                       </div>
                     </div>
                   ) : (
-                    <div className="flex flex-col gap-2 border-t border-eri-grey-4 pt-4">
+                    <div className="sticky bottom-0 -mx-5 -mb-5 flex flex-col gap-2 rounded-b-[18px] border-t border-eri-grey-4 bg-eri-white/95 px-5 pt-4 pb-5 backdrop-blur lg:static lg:mx-0 lg:mb-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:pb-0">
                       <input aria-label="Review note" className={field} placeholder="Note for the record (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
                       <div className="flex flex-wrap gap-2">
-                        <button type="button" disabled={busy} className={btn.primary} onClick={() => review([open.id], "accepted")}>Accept</button>
+                        <button type="button" disabled={busy} className={btn.primary} onClick={() => review([open.id], "accepted")}>Accept <kbd className="hidden text-[11px] opacity-60 lg:inline">A</kbd></button>
                         <button type="button" disabled={busy} className={btn.secondary} onClick={() => review([open.id], "held")}>Hold</button>
                         <button type="button" disabled={busy} className={btn.secondary} onClick={() => backcheck(open)}>Order a back-check</button>
                         <button type="button" disabled={busy} className={btn.danger} onClick={() => review([open.id], "rejected")}>Reject</button>
                       </div>
-                      <p className="text-[12px] text-eri-grey-10">Accepted answers with a photo or recording are graded Verified, without one Verbal. Held answers show as Held in the report until they are checked.</p>
+                      <p className="hidden text-[12px] text-eri-grey-10 lg:block">Accepted answers with a photo or recording are graded Verified, without one Verbal. Held answers show as Held in the report until they are checked.</p>
                     </div>
                   )}
                 </div>

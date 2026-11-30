@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { CreateWorkspace } from "@/features/studio/create-workspace";
+import { FirstStudyGuide } from "@/features/studio/first-study";
 import { requireMember } from "@/features/studio/server";
 import { StudioShell } from "@/features/studio/shell";
 import { templateByKey } from "@/features/studio/templates";
@@ -18,11 +19,24 @@ export default async function StudioHome() {
     );
   }
 
-  const [{ data: studies }, { data: places }, { data: counts }] = await Promise.all([
+  const [{ data: studies }, { data: places }, { data: counts }, { count: agentCount }, { count: assignedCount }] = await Promise.all([
     supabase.from("studies").select("*").eq("workspace_id", workspace.id).order("created_at", { ascending: false }),
     supabase.from("places").select("study_id, quota"),
     supabase.from("interviews").select("study_id, status"),
+    supabase.from("agents").select("id", { count: "exact", head: true }).eq("workspace_id", workspace.id).neq("status", "removed"),
+    supabase.from("assignments").select("agent_id", { count: "exact", head: true }),
   ]);
+  const all = (studies ?? []) as Study[];
+  const first = all.find((s) => s.status === "draft") ?? all[0];
+  const launched = all.some((s) => s.status !== "draft");
+  const firstHref = first ? `/studio/s/${first.id}` : "/studio/new";
+  const guide = [
+    { label: "Pick a template", body: "Start from a study that has already worked, or a blank one.", done: all.length > 0, href: "/studio/new", cta: "Choose" },
+    { label: "Add the places you need", body: "Markets, streets or areas, with how many interviews in each.", done: (places ?? []).length > 0, href: `${firstHref}/places`, cta: "Add places" },
+    { label: "Invite your field team", body: "Send each agent a private link on WhatsApp. No app, no password.", done: (agentCount ?? 0) > 0, href: "/studio/team", cta: "Invite" },
+    { label: "Assign agents to places", body: "Tap an agent's name under each place.", done: (assignedCount ?? 0) > 0, href: `${firstHref}/places`, cta: "Assign" },
+    { label: "Launch", body: "Agents see the study on their phone straight away.", done: launched, href: firstHref, cta: "Review and launch" },
+  ];
 
   const quota = new Map<string, number>();
   (places ?? []).forEach((p) => quota.set(p.study_id, (quota.get(p.study_id) ?? 0) + p.quota));
@@ -40,13 +54,18 @@ export default async function StudioHome() {
         title="Your studies"
         actions={<Link href="/studio/new" className={btn.primary}>New study</Link>}
       />
+      {!launched && workspace.role !== "reviewer" && (
+        <div className="mt-8">
+          <FirstStudyGuide steps={guide} />
+        </div>
+      )}
       <div className="mt-8">
-        {(studies ?? []).length === 0 ? (
-          <Empty
+        {all.length === 0 ? (
+          launched || workspace.role === "reviewer" ? <Empty
             title="Start with a template"
             body="Each template comes with tested questions, a consent script, a field guide and a report layout. You can change all of it."
             action={<Link href="/studio/new" className={btn.primary}>Choose a template</Link>}
-          />
+          /> : null
         ) : (
           <ul className="grid gap-4 md:grid-cols-2">
             {(studies as Study[]).map((s) => {
