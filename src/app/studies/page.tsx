@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { PHOTO_FIELD } from "@/features/research-agent/data";
 import { studyFaqs } from "@/features/research-agent/faq";
 import { FrontDoor } from "@/features/research-agent/front-door";
 import { siteConfig } from "@/lib/site-config";
@@ -19,20 +18,11 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/studies",
-    images: [
-      {
-        url: PHOTO_FIELD,
-        width: 2000,
-        height: 1333,
-        alt: "Two traders at a fabric stall in a Lagos market, in black and white",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: [PHOTO_FIELD],
   },
 };
 
