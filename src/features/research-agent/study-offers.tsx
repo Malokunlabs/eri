@@ -17,7 +17,7 @@ type Offer = {
 const offers: Offer[] = [
   {
     id: "price-trace",
-    name: "Price trace",
+    name: "Price and shelf check",
     forWho: "Brand, trade and category teams",
     promise: "What your product really sells for, from distributor to shop, and who takes the margin.",
     includes: [

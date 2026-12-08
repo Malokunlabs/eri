@@ -5,7 +5,8 @@ import type { Template } from "@/features/studio/types";
 // starts from tested questions instead of a blank page. Rules, not a model:
 // the owner always sees why a template was chosen and can pick another.
 const signals: Record<string, string[]> = {
-  "price-trace": ["price", "prices", "margin", "markup", "shelf", "distributor", "wholesale", "wholesaler", "retail", "stock", "stockout", "pack", "sku", "availability", "supply chain", "trade"],
+  "price-trace": ["price", "prices", "margin", "markup", "shelf", "distributor", "wholesale", "wholesaler", "retail", "stock", "stockout", "pack", "sku", "availability", "supply chain", "trade", "facings", "share of shelf", "display", "audit", "retail audit"],
+  "shelf-test": ["shelf test", "test and control", "control shops", "control group", "pilot", "sell faster", "faster", "sell more", "sales", "rate of sale", "sell-through", "uplift", "promotion", "promo", "new pack", "pack size", "planogram", "in-store"],
   "merchant-pulse": ["pos", "merchant", "merchants", "trader", "traders", "payment", "payments", "transfer", "fintech", "loan", "credit", "agent banking", "cash", "wallet", "ussd", "savings", "switch"],
   "mystery-shopping": ["mystery", "attendant", "attendants", "staff", "service", "branch", "branches", "outlet", "pharmacy", "pharmacies", "recommend", "customer experience", "compliance", "greeting"],
   "product-testing": ["taste", "sample", "sampling", "new product", "recipe", "try", "liking", "prefer", "packaging", "flavour", "flavor", "concept", "purchase intent"],
