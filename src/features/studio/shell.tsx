@@ -10,14 +10,15 @@ const nav = [
   { href: "/studio/plans", label: "Plans" },
 ];
 
-export function StudioShell({ workspace, plan, children }: { workspace?: string; plan?: string; children: ReactNode }) {
+export function StudioShell({ workspace, plan, admin = false, children }: { workspace?: string; plan?: string; admin?: boolean; children: ReactNode }) {
+  const links = admin ? [...nav, { href: "/studio/agents", label: "Eri agents" }, { href: "/studio/agents/checks", label: "Checks" }] : nav;
   return (
     <div className="eri-app min-h-dvh bg-eri-paper text-eri-ink">
       <header className="sticky top-0 z-30 border-b border-eri-grey-5 bg-eri-paper/90 backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center gap-4 px-4 sm:px-6">
           <Wordmark />
           <nav className="ml-2 hidden items-center gap-1 md:flex" aria-label="Studio">
-            {nav.map((n) => (
+            {links.map((n) => (
               <Link key={n.href} href={n.href} className="rounded-[10px] px-3 py-2 text-[14px] font-medium text-eri-grey-11 hover:bg-eri-grey-3 hover:text-eri-ink">
                 {n.label}
               </Link>
@@ -34,7 +35,7 @@ export function StudioShell({ workspace, plan, children }: { workspace?: string;
           </div>
         </div>
         <nav className="mx-auto flex w-full max-w-[1180px] gap-1 overflow-x-auto px-3 pb-2 md:hidden" aria-label="Studio">
-          {nav.map((n) => (
+          {links.map((n) => (
             <Link key={n.href} href={n.href} className="shrink-0 rounded-full border border-eri-grey-6 px-3 py-1.5 text-[13px] font-medium text-eri-grey-11">
               {n.label}
             </Link>
