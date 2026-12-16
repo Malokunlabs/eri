@@ -38,6 +38,17 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
             {card && <p className="text-[13px] text-eri-grey-10">Version {card.version}, issued {lagosTime(card.issued_at)}</p>}
           </div>
           {card && <Link href={`/studio/agents/${agent.id}/card`} className={btn.secondary}>Open printable card</Link>}
+          <div className="rounded-[12px] bg-eri-grey-2 p-3 text-[13px]">
+            <p className="font-semibold">Field app and today&apos;s words</p>
+            {agent.status === "active" ? (
+              <p className="mt-1 text-eri-grey-11">Connected. Today&apos;s words show in their field app, even offline.</p>
+            ) : (
+              <>
+                <p className="mt-1 text-eri-grey-11">Send this private link to the agent and have them open it once on their phone. Without it they cannot show today&apos;s words.</p>
+                <p className="mt-2 font-mono text-[12px] break-all select-all">https://www.useeri.com/f/join/{agent.invite_token}</p>
+              </>
+            )}
+          </div>
           <AgentControls id={agent.id} status={agent.card_status} hasCard={Boolean(card)} />
           {old.length > 0 && (
             <p className="text-[13px] text-eri-grey-10">Old cards, no longer valid: {old.map((c) => c.code).join(", ")}</p>

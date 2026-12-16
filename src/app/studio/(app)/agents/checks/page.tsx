@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { daysAgo, lagosTime, requireEriAdmin, RESULT_LABEL, type CheckRow, type ReportRow } from "@/features/agent-check/admin";
+import { ALERT_LABEL, daysAgo, lagosTime, requireEriAdmin, RESULT_LABEL, type AlertRow, type CheckRow, type ReportRow } from "@/features/agent-check/admin";
 import { StudioShell } from "@/features/studio/shell";
 import { Card, PageTitle } from "@/features/studio/ui";
 
@@ -35,11 +35,13 @@ function Table({ title, rows }: { title: string; rows: [string, { all: number; f
 export default async function ChecksPage() {
   const { supabase } = await requireEriAdmin();
   const since = daysAgo(30);
-  const [{ data: logRows }, { data: agentRows }, { data: reportRows }] = await Promise.all([
+  const [{ data: logRows }, { data: agentRows }, { data: reportRows }, { data: alertRows }] = await Promise.all([
     supabase.from("check_log").select("*").gte("at", since).order("at", { ascending: false }).limit(5000),
     supabase.from("agents").select("id, name, home_market").eq("source", "eri"),
     supabase.from("check_reports").select("*").order("at", { ascending: false }).limit(100),
+    supabase.from("check_alerts").select("*").order("at", { ascending: false }).limit(100),
   ]);
+  const alerts = (alertRows ?? []) as AlertRow[];
   const log = (logRows ?? []) as CheckRow[];
   const reports = (reportRows ?? []) as ReportRow[];
   const agents = new Map((agentRows ?? []).map((a) => [a.id as string, a as { id: string; name: string; home_market: string }]));
@@ -62,6 +64,20 @@ export default async function ChecksPage() {
           <Card key={k} className="p-4"><p className="text-[13px] text-eri-grey-10">{k}</p><p className="mt-1 font-display text-[30px] font-semibold">{v}</p></Card>
         ))}
       </div>
+
+      <Card className="mt-6 p-5">
+        <h2 className="text-[17px] font-semibold">Alerts</h2>
+        <p className="mt-1 text-[13px] text-eri-grey-10">Each one is also emailed to Logor and Michael O.</p>
+        <ul className="mt-3 divide-y divide-eri-grey-5 text-[14px]">
+          {alerts.map((a) => (
+            <li key={a.id} className="py-2">
+              <p><span className="font-semibold text-eri-reject">{ALERT_LABEL[a.kind]}</span> · {lagosTime(a.at)} · <span className="font-mono">{a.code}</span> · {name(a.agent_id)}</p>
+              <p className="mt-1 whitespace-pre-line text-eri-grey-11">{a.detail}</p>
+            </li>
+          ))}
+          {!alerts.length && <li className="py-2 text-eri-grey-10">No alerts.</li>}
+        </ul>
+      </Card>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <Table title="By day (Lagos)" rows={[...byDay.m.entries()].slice(0, 14)} />

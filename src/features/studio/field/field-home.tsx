@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { idb, type CachedStudy } from "@/features/studio/field/store";
 import { syncQueue } from "@/features/studio/field/sync";
+import { TodaysWords } from "@/features/studio/field/todays-words";
 import { useOnline, useServiceWorker } from "@/features/studio/field/use-field";
 import { templateByKey } from "@/features/studio/templates";
 import type { Agent, Place, Study } from "@/features/studio/types";
@@ -125,6 +126,8 @@ export function FieldHome() {
           </div>
         </div>
       )}
+
+      <TodaysWords online={online} />
 
       <div className="mt-5 flex items-center justify-between gap-3 rounded-[14px] border border-eri-grey-5 bg-eri-white p-3">
         <div>
