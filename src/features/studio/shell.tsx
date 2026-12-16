@@ -11,7 +11,7 @@ const nav = [
 ];
 
 export function StudioShell({ workspace, plan, admin = false, children }: { workspace?: string; plan?: string; admin?: boolean; children: ReactNode }) {
-  const links = admin ? [...nav, { href: "/studio/agents", label: "Eri agents" }, { href: "/studio/agents/checks", label: "Checks" }] : nav;
+  const links = admin ? [...nav, { href: "/studio/ops", label: "Ops desk" }, { href: "/studio/agents", label: "Eri agents" }, { href: "/studio/agents/checks", label: "Checks" }] : nav;
   return (
     <div className="eri-app min-h-dvh bg-eri-paper text-eri-ink">
       <header className="sticky top-0 z-30 border-b border-eri-grey-5 bg-eri-paper/90 backdrop-blur">
