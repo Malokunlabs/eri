@@ -48,7 +48,7 @@ export function GateRow({ gigId, gate, label, help, done }: { gigId: string; gat
         {!done && (
           <div className="mt-2 flex gap-2">
             <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note or link (optional)" className={field} maxLength={1000} />
-            <button type="button" disabled={busy} className={btn.primary} onClick={() => act(() => sb.from("ops_gates").insert({ gig_id: gigId, gate, note }))}>Mark done</button>
+            <button type="button" disabled={busy} className={`${btn.primary} shrink-0 whitespace-nowrap`} onClick={() => act(() => sb.from("ops_gates").insert({ gig_id: gigId, gate, note }))}>Mark done</button>
           </div>
         )}
         {error && <div className="mt-2"><Notice tone="error">{error}</Notice></div>}
