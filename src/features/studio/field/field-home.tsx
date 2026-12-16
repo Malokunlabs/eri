@@ -24,6 +24,7 @@ export function FieldHome() {
   const [state, setState] = useState<"loading" | "ready" | "signed-out">("loading");
   const [syncing, setSyncing] = useState(false);
   const [note, setNote] = useState("");
+  const [card, setCard] = useState<string | null>(null);
 
   const refreshQueue = useCallback(async () => {
     const q = await idb.queue();
@@ -115,19 +116,19 @@ export function FieldHome() {
     <Frame online={online}>
       {me && (
         <div className="rounded-[18px] bg-eri-ink p-4 text-eri-paper">
-          <p className="text-[12px] font-semibold tracking-wide text-eri-grey-8 uppercase">Field researcher</p>
+          <p className="text-[12px] font-semibold tracking-wide text-eri-grey-8 uppercase">{card ? "Eri agent" : "Field researcher"}</p>
           <p className="mt-1 font-display text-[24px] font-semibold">{me.name}</p>
           <div className="mt-3 flex items-end justify-between gap-3">
             <div>
-              <p className="text-[12px] text-eri-grey-8">Badge</p>
-              <p className="text-[18px] font-semibold tracking-wider">{me.badge_code}</p>
+              <p className="text-[12px] text-eri-grey-8">{card ? "ID card" : "Badge"}</p>
+              <p className="text-[18px] font-semibold tracking-wider">{card ?? me.badge_code}</p>
             </div>
-            <p className="text-right text-[12px] text-eri-grey-8">Respondents can check you at<br /><span className="font-semibold text-eri-paper">useeri.com/check</span></p>
+            <p className="text-right text-[12px] text-eri-grey-8">{card ? "Traders" : "Respondents"} can check you at<br /><span className="font-semibold text-eri-paper">useeri.com/check</span></p>
           </div>
         </div>
       )}
 
-      <TodaysWords online={online} />
+      <TodaysWords online={online} onCard={setCard} />
 
       <div className="mt-5 flex items-center justify-between gap-3 rounded-[14px] border border-eri-grey-5 bg-eri-white p-3">
         <div>

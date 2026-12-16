@@ -17,7 +17,7 @@ const current = (w: Words) => {
 const clock = (secs: number) =>
   new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit" }).format(new Date(secs * 1000));
 
-export function TodaysWords({ online }: { online: boolean }) {
+export function TodaysWords({ online, onCard }: { online: boolean; onCard: (code: string | null) => void }) {
   const [words, setWords] = useState<Words | null>(null);
   const [, tick] = useState(0);
 
@@ -25,32 +25,31 @@ export function TodaysWords({ online }: { online: boolean }) {
     let live = true;
     (async () => {
       const cached = await idb.getMeta<Words>("words");
-      if (live && cached) setWords(cached);
+      if (live && cached) { setWords(cached); onCard(cached.card); }
       if (!online) return;
       const { data } = await supabaseBrowser().rpc("my_card_words");
       if (!live) return;
       if (!data) {
         await idb.setMeta("words", null);
         setWords(null);
+        onCard(null);
         return;
       }
       const d = data as { now: number; step: number; card: string; market: string; words: [number, string][] };
       const fresh: Words = { card: d.card, market: d.market, step: d.step, offset: d.now - Date.now() / 1000, words: d.words };
       await idb.setMeta("words", fresh);
       setWords(fresh);
+      onCard(fresh.card);
     })();
     const id = setInterval(() => tick((n) => n + 1), 15000);
     return () => { live = false; clearInterval(id); };
-  }, [online]);
+  }, [online, onCard]);
 
   if (!words) return null;
   const now = current(words);
   return (
     <div className="mt-4 rounded-[18px] p-4 text-white" style={{ background: "#1f6b3a" }}>
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-[12px] font-semibold tracking-wide uppercase opacity-90">Today&apos;s words</p>
-        <p className="font-mono text-[12px] opacity-90">{words.card}</p>
-      </div>
+      <p className="text-[12px] font-semibold tracking-wide uppercase opacity-90">Today&apos;s words</p>
       {now ? (
         <>
           <p className="mt-1 font-display text-[32px] leading-tight font-semibold">{now[1]}</p>
