@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Check an Eri agent", robots: { index
 export const dynamic = "force-dynamic";
 
 type Result =
-  | { result: "agent"; check: string; first_name: string; market: string; photo: string | null }
+  | { result: "agent"; check: string; first_name: string; market: string; photo: string | null; words: string }
   | { result: "researcher"; check: string; first_name: string; workspace: string }
   | { result: "invalid"; check: string }
   | { result: "limited" };
@@ -62,20 +62,24 @@ export default async function CheckResult({ params, searchParams }: {
           </div>
         ) : res.result === "agent" ? (
           <div className="mt-6 overflow-hidden rounded-[22px] text-white" style={{ background: GREEN }}>
-            <div className="flex items-center gap-4 p-6">
-              {res.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element -- small data URI, only shown on a valid check
-                <img src={res.photo} alt={`Photo of ${res.first_name}`} width={96} height={116} className="h-[116px] w-[96px] shrink-0 rounded-[14px] object-cover" />
-              ) : (
-                <div className="grid h-[116px] w-[96px] shrink-0 place-items-center rounded-[14px] bg-white/15 text-[13px]">No photo</div>
-              )}
-              <div className="min-w-0">
-                <p className="text-[13px] font-semibold tracking-[2px] uppercase opacity-90">✓ Valid card</p>
-                <p className="mt-1 font-display text-[34px] leading-tight font-semibold">{res.first_name}</p>
-                {res.market && <p className="mt-1 text-[15px] opacity-90">Works in {res.market}</p>}
-              </div>
+            <p className="px-6 pt-5 text-[13px] font-semibold tracking-[2px] uppercase opacity-90">✓ Valid card</p>
+            {res.photo ? (
+              // eslint-disable-next-line @next/next/no-img-element -- small data URI, only shown on a valid check
+              <img src={res.photo} alt={`Photo of ${res.first_name}`} width={400} height={480} className="mx-6 mt-3 aspect-[5/6] w-[calc(100%-48px)] rounded-[16px] object-cover" />
+            ) : (
+              <div className="mx-6 mt-3 grid aspect-[5/6] place-items-center rounded-[16px] bg-white/15 text-[14px]">No photo on file. Be careful.</div>
+            )}
+            <div className="px-6 pt-4 pb-5">
+              <p className="font-display text-[34px] leading-tight font-semibold">{res.first_name}</p>
+              {res.market && <p className="mt-1 text-[15px] opacity-90">Works in {res.market}</p>}
+              <Lines className="mt-3 text-[15px] font-semibold" en="The face on this screen must be the person in front of you." pcm="The face for this screen na the person wey dey your front." />
             </div>
-            <Lines className="bg-black/15 px-6 py-4 text-[18px] font-semibold" en="This is a real Eri agent." pcm="Na correct Eri agent be this." />
+            <div className="bg-black/20 px-6 py-5">
+              <p className="text-[13px] font-semibold tracking-[2px] uppercase opacity-90">Today&apos;s words</p>
+              <p className="mt-1 font-display text-[32px] leading-tight font-semibold">{res.words}</p>
+              <Lines className="mt-2 text-[15px]" en="Ask the agent to tell you today's words. If they can't, don't continue." pcm="Ask am make e talk today's words. If e no fit, no continue." />
+            </div>
+            <Lines className="border-t border-white/15 px-6 py-4 text-[18px] font-semibold" en="This is a real Eri agent." pcm="Na correct Eri agent be this." />
           </div>
         ) : res.result === "researcher" ? (
           <div className="mt-6 rounded-[22px] bg-eri-ink p-6 text-eri-paper">

@@ -12,6 +12,8 @@ export type EriAgent = {
   home_market: string;
   photo: string | null;
   card_status: CardStatus | null;
+  status: "invited" | "active" | "removed";
+  invite_token: string;
   created_at: string;
   cards: CardRow[];
 };
@@ -25,9 +27,24 @@ export type CheckRow = {
   lat: number | null;
   lng: number | null;
 };
+export type AlertRow = {
+  id: string;
+  at: string;
+  kind: "invalid_card" | "report" | "far_apart" | "busy_card" | "wrong_codes";
+  code: string;
+  agent_id: string | null;
+  detail: string;
+};
+export const ALERT_LABEL: Record<AlertRow["kind"], string> = {
+  invalid_card: "Invalid card checked",
+  report: "Report",
+  far_apart: "Checked far apart",
+  busy_card: "Checked too often",
+  wrong_codes: "Code guessing",
+};
 export type ReportRow = { id: string; at: string; code: string; agent_id: string | null; message: string | null; phone: string | null };
 
-export const AGENT_FIELDS = "id, workspace_id, name, phone, home_market, photo, card_status, created_at, cards(code, version, issued_at, lost_at)";
+export const AGENT_FIELDS = "id, workspace_id, name, phone, home_market, photo, card_status, status, invite_token, created_at, cards(code, version, issued_at, lost_at)";
 
 // Signed-in Eri admins only; everyone else goes back to Studio.
 export async function requireEriAdmin() {
