@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.useeri/groundapi",
+  "title": "Eri GroundAPI",
+  "description": "Order verified, in-person evidence from Nigeria: shelf, price and presence checks with photo, time and place.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.useeri.com/groundapi",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://geturgent2k.co/api/ground/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer GroundAPI key from info@useeri.com. Not needed to list tools or check coverage.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
