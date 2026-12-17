@@ -16,6 +16,7 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
     title: "Products",
     links: [
       { label: "Run a study", href: "/studies" },
+      { label: "GroundAPI", href: "/groundapi" },
       { label: "Eri Studio", href: "/studio" },
       { label: "Ask Eri", href: siteConfig.askEriHref, external: true },
       { label: "Check a researcher", href: "/check" },

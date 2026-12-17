@@ -12,11 +12,12 @@ import { siteConfig } from "@/lib/site-config";
 const navigation = [
   { label: "Services", href: "/services" },
   { label: "Run a study", href: "/studies" },
+  { label: "GroundAPI", href: "/groundapi" },
   { label: "Studio", href: "/studio" },
   { label: "Reports", href: "/reports" },
-  { label: "About", href: "/about" },
+  { label: "About", href: "/about", wideOnly: true },
   { label: "Contact", href: "/contact" },
-] satisfies { label: string; href: string }[];
+] satisfies { label: string; href: string; wideOnly?: boolean }[];
 
 type SiteHeaderProps = {
   variant?: "dark" | "light";
@@ -54,8 +55,8 @@ export function SiteHeader({ variant = "dark" }: SiteHeaderProps) {
           />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-3.5 md:gap-4 lg:gap-6 xl:gap-8 2xl:gap-9">
+        <nav aria-label="Primary navigation" className="hidden lg:block">
+          <ul className="flex items-center gap-5 xl:gap-8 2xl:gap-9">
             <li>
               <EvidenceMenu variant={variant} />
             </li>
@@ -64,7 +65,7 @@ export function SiteHeader({ variant = "dark" }: SiteHeaderProps) {
                 item.href !== "#" && item.href !== "" && pathname === item.href;
 
               return (
-                <li key={item.label}>
+                <li key={item.label} className={"wideOnly" in item ? "hidden xl:block" : undefined}>
                   <Link
                     href={item.href}
                     className={`flex items-center gap-1 rounded-sm font-display text-[15px] font-semibold leading-[1.2] whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 lg:text-[16px] xl:text-[18px] ${
