@@ -18,6 +18,7 @@ const evidenceLinks = [
 const navigationLinks = [
   { label: "Services", href: "/services" },
   { label: "Run a study", href: "/studies" },
+  { label: "GroundAPI", href: "/groundapi" },
   { label: "Studio", href: "/studio" },
   { label: "Reports", href: "/reports" },
   { label: "About", href: "/about" },
@@ -99,7 +100,7 @@ export function MobileMenu({ variant = "dark" }: MobileMenuProps) {
   const isEvidenceActive = evidenceLinks.some((link) => link.href === pathname);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       {/* Hamburger Toggle Button */}
       <button
         ref={toggleRef}

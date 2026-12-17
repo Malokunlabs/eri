@@ -5,8 +5,8 @@ import { Container } from "@/components/ui/container";
 import { ProofPhotograph } from "@/features/research-agent/front-door";
 import { siteConfig } from "@/lib/site-config";
 
-// The two self-serve products, side by side with equal billing:
-// Ask Eri to explore evidence we already hold, Run a study to go and find out.
+// The self-serve products: Ask Eri to explore evidence we already hold, Run a study to go and find out,
+// and GroundAPI for software and agents that order the same fieldwork by themselves.
 export function ProductsSection() {
   return (
     <section
@@ -18,7 +18,7 @@ export function ProductsSection() {
           id="products-heading"
           className="max-w-[22ch] font-display text-[clamp(26px,6.6vw,32px)] font-semibold leading-[1.08] tracking-[-0.02em] sm:text-[38px] lg:text-[44px]"
         >
-          Find out for yourself, two ways.
+          Find out for yourself, three ways.
         </h2>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
@@ -93,6 +93,53 @@ export function ProductsSection() {
             </div>
             <div className="px-3 pb-3">
               <ProofPhotograph frame="aspect-[714/434]" priority={false} />
+            </div>
+          </article>
+
+          {/* GroundAPI */}
+          <article className="grid overflow-hidden rounded-[24px] bg-eri-ink text-eri-paper lg:col-span-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="flex flex-col items-start p-6 sm:p-8">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-eri-coral">
+                GroundAPI
+              </p>
+              <h3 className="mt-3 font-display text-[26px] font-semibold leading-[1.1] tracking-[-0.015em] sm:text-[30px]">
+                Let your software or AI agent order it.
+              </h3>
+              <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.6] text-eri-grey-7">
+                Plug Eri into your app, workflow or agent. Quote, book and
+                collect shelf, price and presence checks from across Nigeria,
+                each with photo, time and place, checked before it reaches you.
+                Pay only for results that pass.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  href="/groundapi"
+                  className="eri-press inline-flex min-h-11 items-center rounded-[10px] bg-eri-paper px-4 text-[14px] font-semibold text-eri-ink hover:bg-eri-bone"
+                >
+                  See GroundAPI
+                </Link>
+                <Link
+                  href="/groundapi/openapi.json"
+                  className="inline-flex min-h-11 items-center text-[14px] font-medium text-eri-paper underline decoration-eri-grey-10 underline-offset-4 hover:decoration-eri-paper"
+                >
+                  OpenAPI file
+                </Link>
+              </div>
+            </div>
+            <div className="min-w-0 border-t border-eri-ink-soft p-6 sm:p-8 lg:border-t-0 lg:border-l">
+              <p className="text-[12px] text-eri-grey-9">Example agent session</p>
+              <pre className="mt-3 overflow-x-auto font-mono text-[13px] leading-[1.9] text-eri-grey-6">
+                <code>
+                  <span className="text-eri-paper">Is Cowbell Strawberry on shelves in Kano this week?</span>
+                  {"\n"}
+                  <span className="text-eri-coral">ground_quote</span>
+                  {"  100 checks · Kano · due Fri\n"}
+                  <span className="text-eri-coral">ground_book</span>
+                  {"   approved by you · in the field\n"}
+                  <span className="text-eri-coral">ground_results</span>
+                  {" verified · photo · time · place"}
+                </code>
+              </pre>
             </div>
           </article>
         </div>
