@@ -1,7 +1,7 @@
 // One source for the GroundAPI page, llms.txt and the OpenAPI file, so agents and people read the same thing.
 export const groundApi = {
-  base: "https://geturgent2k.co/api/ground",
-  mcp: "https://geturgent2k.co/api/ground/mcp",
+  base: "https://api.useeri.com/api/ground",
+  mcp: "https://api.useeri.com/api/ground/mcp",
   keyEmail: "info@useeri.com",
   pitch:
     "GroundAPI lets software and AI agents order verified, in-person evidence from Nigeria: real people visit real shops and markets and return photos with time and location, checked before you see them. You pay only for results that pass.",

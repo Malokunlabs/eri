@@ -8,4 +8,4 @@ Only after the API (ground/mcp) is live.
 4. Check: `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.useeri/groundapi"`.
 
 Aggregators (GitHub MCP Registry and others) pull from the official registry, so one publish reaches them.
-If the API later moves to api.useeri.com, update `remotes[0].url`, bump `version`, publish again.
+The API lives at api.useeri.com (geturgent2k.co still answers). If the address changes, update `remotes[0].url`, bump `version`, publish again.
