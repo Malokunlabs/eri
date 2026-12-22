@@ -59,6 +59,14 @@ export default async function OpsBoard() {
           </div>
         ))}
       </div>
+      {rows.some((r) => r.col === "cancelled") && (
+        <p className="mt-4 text-[13px] text-eri-grey-10">
+          Cancelled:{" "}
+          {rows.filter((r) => r.col === "cancelled").map(({ g }, i) => (
+            <span key={g.id}>{i > 0 && " · "}<Link href={`/studio/ops/${g.id}`} className="underline">{g.ref}</Link></span>
+          ))}
+        </p>
+      )}
     </StudioShell>
   );
 }

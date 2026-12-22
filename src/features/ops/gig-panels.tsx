@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
-import { VALUE_LABEL, type Gate, type GateKey, type Stage, type ValueKind } from "@/features/ops/model";
+import { NewGig } from "@/features/ops/new-gig";
+import { VALUE_LABEL, type Gate, type Gig, type GateKey, type Stage, type ValueKind } from "@/features/ops/model";
 import type { AgentState } from "@/features/ops/server";
 import { btn, field, Notice } from "@/features/studio/ui";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -93,18 +94,57 @@ export function AgentsPanel({ gigId, agents, options }: { gigId: string; agents:
   );
 }
 
-export function StageButtons({ gigId, stage, ready }: { gigId: string; stage: Stage; ready: boolean }) {
+export function StageButtons({ gig, ready, gatesTicked }: { gig: Gig; ready: boolean; gatesTicked: number }) {
+  const router = useRouter();
   const { act, busy, error } = useAct();
-  const set = (s: Stage) => () => supabaseBrowser().from("ops_gigs").update({ stage: s }).eq("id", gigId);
+  const [mode, setMode] = useState<"" | "edit" | "delete" | "cancel">("");
+  const [reason, setReason] = useState("");
+  const gigs = () => supabaseBrowser().from("ops_gigs");
+  const set = (s: Stage) => () => gigs().update({ stage: s }).eq("id", gig.id);
+  const open = gig.stage === "setup" || gig.stage === "live";
+  async function remove() {
+    const { error: err } = await gigs().delete().eq("id", gig.id);
+    if (err) return act(async () => ({ error: err }));
+    router.push("/studio/ops");
+  }
   return (
     <div className="flex flex-col gap-2">
-      {stage === "setup" && (
+      {gig.stage === "setup" && (
         <button type="button" disabled={busy || !ready} className={btn.primary} onClick={() => act(set("live"))}>
           {ready ? "Deploy agents: mark live" : "Finish every gate to deploy"}
         </button>
       )}
-      {stage === "live" && <button type="button" disabled={busy} className={btn.primary} onClick={() => act(set("closed"))}>Close gig</button>}
-      {stage === "closed" && <p className="text-[14px] text-eri-grey-11">This gig is closed.</p>}
+      {gig.stage === "live" && <button type="button" disabled={busy} className={btn.primary} onClick={() => act(set("closed"))}>Close gig</button>}
+      {gig.stage === "closed" && <p className="text-[14px] text-eri-grey-11">This gig is closed.</p>}
+      {gig.stage === "cancelled" && <p className="text-[14px] text-eri-grey-11">Cancelled: {gig.cancel_reason}</p>}
+      {open && (
+        <div className="flex flex-wrap gap-2 pt-1">
+          <button type="button" className={btn.secondary} onClick={() => setMode(mode === "edit" ? "" : "edit")}>Edit details</button>
+          {gig.stage === "setup" && !gatesTicked
+            ? <button type="button" className={btn.secondary} onClick={() => setMode("delete")}>Delete</button>
+            : <button type="button" className={btn.secondary} onClick={() => setMode("cancel")}>Cancel gig</button>}
+        </div>
+      )}
+      {mode === "edit" && <div className="pt-2"><NewGig gig={gig} onDone={() => setMode("")} /></div>}
+      {mode === "delete" && (
+        <div className="flex flex-col gap-2 pt-2">
+          <p className="text-[14px]">Delete {gig.ref} for good? Nothing has been ticked on it yet.</p>
+          <div className="flex gap-2">
+            <button type="button" disabled={busy} className={btn.primary} onClick={remove}>Yes, delete</button>
+            <button type="button" className={btn.secondary} onClick={() => setMode("")}>Keep it</button>
+          </div>
+        </div>
+      )}
+      {mode === "cancel" && (
+        <div className="flex flex-col gap-2 pt-2">
+          <p className="text-[13px] text-eri-grey-10">A gig with gates ticked is cancelled, not deleted, so its record stays.</p>
+          <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason, for example merged into GIG-..." className={field} maxLength={500} />
+          <div className="flex gap-2">
+            <button type="button" disabled={busy || reason.trim().length < 3} className={btn.primary} onClick={() => act(() => gigs().update({ stage: "cancelled", cancel_reason: reason.trim() }).eq("id", gig.id))}>Cancel gig</button>
+            <button type="button" className={btn.secondary} onClick={() => setMode("")}>Back</button>
+          </div>
+        </div>
+      )}
       {error && <Notice tone="error">{error}</Notice>}
     </div>
   );

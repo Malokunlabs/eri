@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import type { Gate, Gig } from "@/features/ops/model";
+import type { Gate, Gig, Stage } from "@/features/ops/model";
 import { PRE_GATES } from "@/features/ops/model";
 
 export type AgentState = { id: string; name: string; home_market: string; card: string | null; cardActive: boolean; appConnected: boolean; checked: boolean };
@@ -32,7 +32,7 @@ export async function agentStates(sb: SupabaseClient, ids: string[]): Promise<Ma
 
 export const preGatesDone = (gates: Pick<Gate, "gate">[]) => PRE_GATES.filter((g) => gates.some((x) => x.gate === g.key)).length;
 
-export function column(g: Gig, gates: Pick<Gate, "gate">[], agents: AgentState[]): "setup" | "ready" | "live" | "closed" {
+export function column(g: Gig, gates: Pick<Gate, "gate">[], agents: AgentState[]): Stage | "ready" {
   if (g.stage !== "setup") return g.stage;
   return preGatesDone(gates) === PRE_GATES.length && agents.length > 0 && agents.every(agentReady) ? "ready" : "setup";
 }

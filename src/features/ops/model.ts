@@ -1,7 +1,7 @@
 // The Ops Outpost's fixed vocabulary: the gates every gig passes and the
 // value-loop entries it can record. The database enforces the same lists.
 
-export type Stage = "setup" | "live" | "closed";
+export type Stage = "setup" | "live" | "closed" | "cancelled";
 export type GateKey = "brief" | "instrument" | "authority" | "payment" | "safety" | "delivered" | "invoiced" | "paid";
 export type ValueKind = "earners" | "proofs" | "ask_eri" | "content" | "referral" | "next_brief";
 
@@ -22,6 +22,7 @@ export type Gig = {
   study_id: string | null;
   stage: Stage;
   issues: string;
+  cancel_reason: string;
   created_at: string;
 };
 export type Gate = { gig_id: string; gate: GateKey; note: string; done_by_email: string | null; done_at: string };
@@ -47,4 +48,4 @@ export const VALUE_LABEL: Record<ValueKind, string> = {
   referral: "Referral",
   next_brief: "Next brief from this client",
 };
-export const STAGE_LABEL: Record<Stage | "ready", string> = { setup: "Setup", ready: "Ready to go", live: "Live", closed: "Closed" };
+export const STAGE_LABEL: Record<Stage | "ready", string> = { setup: "Setup", ready: "Ready to go", live: "Live", closed: "Closed", cancelled: "Cancelled" };
