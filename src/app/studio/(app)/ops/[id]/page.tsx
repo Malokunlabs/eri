@@ -107,7 +107,7 @@ export default async function GigPage({ params }: { params: Promise<{ id: string
         </div>
 
         <div className="flex flex-col gap-6">
-          <Card className="p-5"><StageButtons gigId={gig.id} stage={gig.stage} ready={col === "ready"} /></Card>
+          <Card className="p-5"><StageButtons gig={gig} ready={col === "ready"} gatesTicked={gates.length} /></Card>
           <Card className="p-5"><IssuesAndStudy gigId={gig.id} issues={gig.issues} studyId={gig.study_id} studies={(studyRows ?? []) as { id: string; title: string }[]} /></Card>
         </div>
       </div>
